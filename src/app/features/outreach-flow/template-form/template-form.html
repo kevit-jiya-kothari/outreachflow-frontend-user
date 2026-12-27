@@ -1,0 +1,130 @@
+<div class="template-form-page">
+  <div class="page-header">
+    <div class="header-title">
+      <h1>{{ isEditMode ? 'Edit Template' : 'Create New Template' }}</h1>
+      <p>
+        {{
+          isEditMode
+            ? 'Update your reusable message template.'
+            : 'Create a reusable message template for your workspace.'
+        }}
+      </p>
+    </div>
+
+    <button type="button" class="back-button" (click)="cancelForm()">← Back to Templates</button>
+  </div>
+
+  @if (errorMessage) {
+    <div class="error-message">
+      <span>!</span>
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (isLoading) {
+    <div class="loading-state">Loading template details...</div>
+  } @else {
+    <div class="form-card">
+      <div class="form-card-header">
+        <div class="form-icon">✉</div>
+        <div>
+          <h2>Template Information</h2>
+          <p>Enter the details of your message template below.</p>
+        </div>
+      </div>
+
+      <form (ngSubmit)="saveTemplate()">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="templateName">Template Name <span>*</span></label>
+
+            <input
+              id="templateName"
+              type="text"
+              name="templateName"
+              [(ngModel)]="templateForm.name"
+              placeholder="Enter template name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="templateType">Template Type <span>*</span></label>
+
+            <select
+              id="templateType"
+              name="templateType"
+              [(ngModel)]="templateForm.type"
+              (ngModelChange)="onTemplateTypeChange()"
+              required
+            >
+              <option value="text">Text</option>
+              <option value="image">Text & Image</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group content-group">
+          <label for="templateContent">Message Content <span>*</span></label>
+
+          <textarea
+            id="templateContent"
+            name="templateContent"
+            [(ngModel)]="templateForm.content"
+            placeholder="Write your message template here..."
+            rows="6"
+            required
+          ></textarea>
+
+          <small>Enter the message you want to reuse in your campaigns.</small>
+        </div>
+
+        @if (templateForm.type === 'image') {
+          <div class="form-group image-group">
+            <label for="templateImage">Upload Image <span>*</span></label>
+
+            <input
+              id="templateImage"
+              type="file"
+              name="templateImage"
+              accept="image/jpeg,image/png,image/webp"
+              (change)="onImageSelected($event)"
+            />
+
+            <small>JPG, JPEG, PNG and WEBP. Maximum file size: 5 MB.</small>
+
+            @if (imagePreview) {
+              <div class="image-preview-container">
+                <div class="preview-heading">Image Preview</div>
+
+                <img
+                  [src]="imagePreview"
+                  [alt]="selectedFile?.name || templateForm.imageName || 'Template image'"
+                  class="image-preview"
+                />
+
+                <p class="selected-file-name">
+                  {{ selectedFile?.name || templateForm.imageName }}
+                </p>
+
+                <button type="button" class="remove-image-button" (click)="removeSelectedImage()">
+                  Remove Image
+                </button>
+              </div>
+            }
+          </div>
+        }
+
+        <div class="form-actions">
+          <button type="button" class="cancel-button" (click)="cancelForm()" [disabled]="isSaving">
+            Cancel
+          </button>
+
+          <button type="submit" class="submit-button" [disabled]="isSaving">
+            {{ isSaving ? 'Saving...' : isEditMode ? 'Update Template' : 'Create Template' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+</div>

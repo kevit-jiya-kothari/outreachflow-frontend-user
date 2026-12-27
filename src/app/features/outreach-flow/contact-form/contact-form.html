@@ -1,0 +1,111 @@
+<div class="contact-form-container">
+  <div class="page-header">
+    <div>
+      <h2>{{ isEditMode ? 'Edit Contact' : 'Add New Contact' }}</h2>
+      <p>
+        {{
+          isEditMode
+            ? 'Update the contact information below.'
+            : 'Enter the details to add a new contact to your workspace.'
+        }}
+      </p>
+    </div>
+
+    <button type="button" class="back-button" (click)="cancel()">← Back to Contacts</button>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading-message">Loading contact details...</div>
+  } @else {
+    @if (errorMessage) {
+      <div class="error-message">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <div class="form-card">
+      <form (ngSubmit)="saveContact()">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Full Name <span>*</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              [(ngModel)]="contactForm.name"
+              placeholder="Enter full name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address <span>*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              [(ngModel)]="contactForm.email"
+              placeholder="Enter email address"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              [(ngModel)]="contactForm.phone"
+              placeholder="Enter phone number"
+            />
+          </div>
+        </div>
+
+        <div class="form-group tags-group">
+          <label>Contact Tags</label>
+          <p class="field-hint">Select one or more tags for this contact.</p>
+
+          <div class="tag-options">
+            <button
+              type="button"
+              class="tag-option lead"
+              [class.selected]="contactForm.tags.includes('lead')"
+              (click)="toggleTag('lead')"
+            >
+              Lead
+            </button>
+
+            <button
+              type="button"
+              class="tag-option premium"
+              [class.selected]="contactForm.tags.includes('premium')"
+              (click)="toggleTag('premium')"
+            >
+              Premium
+            </button>
+
+            <button
+              type="button"
+              class="tag-option vip"
+              [class.selected]="contactForm.tags.includes('VIP')"
+              (click)="toggleTag('VIP')"
+            >
+              VIP
+            </button>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="cancel-button" (click)="cancel()" [disabled]="isSaving">
+            Cancel
+          </button>
+
+          <button type="submit" class="submit-button" [disabled]="isSaving">
+            {{ isSaving ? 'Saving...' : isEditMode ? 'Update Contact' : 'Create Contact' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+</div>
