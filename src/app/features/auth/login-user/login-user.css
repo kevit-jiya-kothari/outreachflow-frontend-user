@@ -13,8 +13,6 @@
   box-sizing: border-box;
 }
 
-/* PAGE */
-
 .user-login-page {
   position: relative;
   display: flex;
@@ -27,8 +25,6 @@
   overflow: hidden;
   background: linear-gradient(180deg, #b5e1f3 0%, #d9eff9 48%, #f3f7fc 100%);
 }
-
-/* SKY BACKGROUND */
 
 .sky-background {
   position: absolute;
@@ -70,8 +66,6 @@
   left: 35%;
   opacity: 0.6;
 }
-
-/* BRAND */
 
 .user-header {
   position: relative;
@@ -117,8 +111,6 @@
   display: none;
 }
 
-/* MAIN LOGIN AREA */
-
 .login-main {
   position: relative;
   z-index: 1;
@@ -130,8 +122,6 @@
   width: 100%;
   padding: 0;
 }
-
-/* LOGIN CARD */
 
 .user-login-card {
   width: 100%;
@@ -145,8 +135,6 @@
     0 3px 12px rgba(57, 101, 145, 0.04);
   backdrop-filter: blur(18px);
 }
-
-/* LOGIN ICON */
 
 .login-icon {
   display: flex;
@@ -166,8 +154,6 @@
   font-size: 25px;
   font-weight: 700;
 }
-
-/* HEADING */
 
 .login-heading {
   margin: 0 0 32px;
@@ -191,8 +177,6 @@
   font-weight: 500;
   line-height: 1.7;
 }
-
-/* FORM */
 
 form {
   width: 100%;
@@ -256,8 +240,6 @@ form {
   pointer-events: none;
 }
 
-/* PASSWORD TOGGLE */
-
 .password-toggle {
   position: absolute;
   top: 50%;
@@ -278,8 +260,6 @@ form {
   color: #4564a9;
 }
 
-/* VALIDATION */
-
 .field-error {
   display: block;
   color: #d94f62;
@@ -287,8 +267,6 @@ form {
   font-weight: 500;
   line-height: 1.4;
 }
-
-/* FORGOT PASSWORD */
 
 .forgot-password {
   display: flex;
@@ -308,8 +286,6 @@ form {
   color: #4564a9;
   text-decoration: underline;
 }
-
-/* LOGIN ERROR */
 
 .login-error {
   display: flex;
@@ -339,8 +315,6 @@ form {
   font-size: 11px;
   font-weight: 800;
 }
-
-/* SIGN IN BUTTON */
 
 .user-login-button {
   position: relative;
@@ -375,8 +349,6 @@ form {
   cursor: not-allowed;
 }
 
-/* BOTTOM CAPTION */
-
 .bottom-caption {
   margin-top: 25px;
   color: #7189a0;
@@ -385,8 +357,6 @@ form {
   letter-spacing: 0.5px;
   text-align: center;
 }
-
-/* RESPONSIVE */
 
 @media (max-width: 600px) {
   .user-login-page {

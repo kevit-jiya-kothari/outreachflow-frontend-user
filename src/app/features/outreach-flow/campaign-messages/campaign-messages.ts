@@ -2,7 +2,6 @@ import { ChangeDetectorRef, Component, OnDestroy, OnInit, inject } from '@angula
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
-
 import { ApiService } from '../../../core/services/api.service';
 import { WorkspaceContextService } from '../../../core/services/workspace-context.service';
 
@@ -50,25 +49,18 @@ export class CampaignMessages implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly cdr = inject(ChangeDetectorRef);
-
   private workspaceSubscription?: Subscription;
   private successTimeout?: ReturnType<typeof setTimeout>;
-
   campaignId = '';
-
   workspaceId: string | null = null;
   selectedRole: 'editor' | 'viewer' | null = null;
-
   campaign: Campaign | null = null;
   messages: CampaignMessage[] = [];
-
   isLoading = false;
   isGenerating = false;
   isSending = false;
-
   errorMessage = '';
   successMessage = '';
-
   showSendModal = false;
 
   get canManageMessages(): boolean {
@@ -89,14 +81,11 @@ export class CampaignMessages implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.campaignId = this.route.snapshot.paramMap.get('id') ?? '';
-
     this.workspaceSubscription = this.workspaceContext.workspace$.subscribe((workspace) => {
       this.workspaceId = workspace?.workspaceId ?? null;
       this.selectedRole = workspace?.role ?? null;
-
       this.messages = [];
       this.campaign = null;
-
       if (this.workspaceId && this.campaignId) {
         this.loadCampaign();
         this.loadMessages();
@@ -106,7 +95,6 @@ export class CampaignMessages implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.workspaceSubscription?.unsubscribe();
-
     if (this.successTimeout) {
       clearTimeout(this.successTimeout);
     }
@@ -116,7 +104,6 @@ export class CampaignMessages implements OnInit, OnDestroy {
     if (!this.workspaceId) {
       return;
     }
-
     this.apiService
       .get<Campaign>(`api/campaigns/${this.campaignId}?workspaceId=${this.workspaceId}`)
       .subscribe({
@@ -135,10 +122,8 @@ export class CampaignMessages implements OnInit, OnDestroy {
     if (!this.workspaceId) {
       return;
     }
-
     this.isLoading = true;
     this.errorMessage = '';
-
     this.apiService
       .get<CampaignMessage[]>(
         `api/campaign-messages/campaign/${this.campaignId}?workspaceId=${this.workspaceId}`,
@@ -161,11 +146,9 @@ export class CampaignMessages implements OnInit, OnDestroy {
     if (!this.workspaceId || this.isGenerating || !this.canManageMessages) {
       return;
     }
-
     this.isGenerating = true;
     this.errorMessage = '';
     this.successMessage = '';
-
     this.apiService
       .post<GenerateResponse>(
         `api/campaign-messages/campaign/${this.campaignId}/generate?workspaceId=${this.workspaceId}`,
@@ -174,11 +157,9 @@ export class CampaignMessages implements OnInit, OnDestroy {
       .subscribe({
         next: (response) => {
           this.isGenerating = false;
-
           this.showSuccessMessage(
             `${response.createdCount} messages generated successfully. ${response.skippedCount} existing messages skipped.`,
           );
-
           this.loadMessages();
           this.cdr.detectChanges();
         },
@@ -200,7 +181,6 @@ export class CampaignMessages implements OnInit, OnDestroy {
     ) {
       return;
     }
-
     this.showSendModal = true;
   }
 
@@ -208,7 +188,6 @@ export class CampaignMessages implements OnInit, OnDestroy {
     if (this.isSending) {
       return;
     }
-
     this.showSendModal = false;
   }
 
@@ -216,12 +195,10 @@ export class CampaignMessages implements OnInit, OnDestroy {
     if (!this.workspaceId || this.isSending || !this.pendingCount) {
       return;
     }
-
     this.showSendModal = false;
     this.isSending = true;
     this.errorMessage = '';
     this.successMessage = '';
-
     this.apiService
       .post<SendResponse>(
         `api/campaign-messages/campaign/${this.campaignId}/send?workspaceId=${this.workspaceId}`,
@@ -230,11 +207,9 @@ export class CampaignMessages implements OnInit, OnDestroy {
       .subscribe({
         next: (response) => {
           this.isSending = false;
-
           this.showSuccessMessage(
             `Campaign sending completed. Sent: ${response.sentCount}, Failed: ${response.failedCount}.`,
           );
-
           this.loadMessages();
           this.loadCampaign();
           this.cdr.detectChanges();
@@ -257,11 +232,9 @@ export class CampaignMessages implements OnInit, OnDestroy {
 
   showSuccessMessage(message: string): void {
     this.successMessage = message;
-
     if (this.successTimeout) {
       clearTimeout(this.successTimeout);
     }
-
     this.successTimeout = setTimeout(() => {
       this.successMessage = '';
       this.cdr.detectChanges();

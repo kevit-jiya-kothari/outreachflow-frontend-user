@@ -78,8 +78,6 @@
   line-height: 1;
 }
 
-/* SUCCESS AND ERROR MESSAGES */
-
 .success-message,
 .error-message {
   display: flex;
@@ -125,8 +123,6 @@
   cursor: pointer;
 }
 
-/* CONTACTS CARD */
-
 .contacts-card {
   width: 100%;
   background: #fff;
@@ -157,8 +153,6 @@
   font-size: 12px;
   font-weight: 500;
 }
-
-/* SEARCH */
 
 .search-box {
   display: flex;
@@ -194,8 +188,6 @@
 .search-box input::placeholder {
   color: #94a3b8;
 }
-
-/* TABLE */
 
 .table-container {
   width: 100%;
@@ -269,8 +261,6 @@
   gap: 8px;
 }
 
-/* CLICKABLE ROW */
-
 .clickable-row {
   cursor: pointer;
   transition: background 0.15s ease;
@@ -284,8 +274,6 @@
 .clickable-row:focus:not(:focus-visible) {
   outline: none;
 }
-
-/* TAGS */
 
 .tags-container {
   display: flex;
@@ -322,8 +310,6 @@
   color: #94a3b8;
 }
 
-/* ACTION BUTTONS */
-
 .edit-button,
 .delete-button {
   padding: 7px 11px;
@@ -354,8 +340,6 @@
   background: #fecaca;
 }
 
-/* TABLE FOOTER */
-
 .table-footer {
   padding: 12px 17px;
   color: #64748b;
@@ -364,8 +348,6 @@
   font-size: 11px;
   font-weight: 600;
 }
-
-/* LOADING AND EMPTY STATES */
 
 .loading-state,
 .empty-state {
@@ -414,8 +396,6 @@
 .empty-add-button:hover {
   background: #1d4ed8;
 }
-
-/* MODAL OVERLAY */
 
 .modal-overlay {
   position: fixed;
@@ -533,8 +513,6 @@
   background: #fafcff;
 }
 
-/* DELETE MODAL */
-
 .delete-modal {
   width: 100%;
   max-width: 390px;
@@ -585,8 +563,6 @@
   margin-top: 23px;
 }
 
-/* MODAL BUTTONS */
-
 .cancel-button,
 .confirm-delete-button {
   padding: 9px 17px;
@@ -622,8 +598,6 @@
   cursor: not-allowed;
 }
 
-/* ANIMATION */
-
 @keyframes modalAppear {
   from {
     opacity: 0;
@@ -635,8 +609,6 @@
     transform: translateY(0);
   }
 }
-
-/* RESPONSIVE */
 
 @media (max-width: 768px) {
   .contacts-page {

@@ -10,7 +10,6 @@
         }}
       </p>
     </div>
-
     <button type="button" class="back-button" (click)="cancel()">← Back to Contacts</button>
   </div>
 
@@ -18,9 +17,7 @@
     <div class="loading-message">Loading contact details...</div>
   } @else {
     @if (errorMessage) {
-      <div class="error-message">
-        {{ errorMessage }}
-      </div>
+      <div class="error-message">{{ errorMessage }}</div>
     }
 
     <div class="form-card">
@@ -75,7 +72,6 @@
             >
               Lead
             </button>
-
             <button
               type="button"
               class="tag-option premium"
@@ -84,7 +80,6 @@
             >
               Premium
             </button>
-
             <button
               type="button"
               class="tag-option vip"
@@ -100,7 +95,6 @@
           <button type="button" class="cancel-button" (click)="cancel()" [disabled]="isSaving">
             Cancel
           </button>
-
           <button type="submit" class="submit-button" [disabled]="isSaving">
             {{ isSaving ? 'Saving...' : isEditMode ? 'Update Contact' : 'Create Contact' }}
           </button>

@@ -9,7 +9,6 @@ describe('ApiService', () => {
     TestBed.configureTestingModule({
       providers: [provideHttpClient()],
     });
-
     service = TestBed.inject(ApiService);
   });
 

@@ -1,7 +1,5 @@
 <div class="outreach-layout">
-  <!-- SIDEBAR -->
   <aside class="sidebar">
-    <!-- BRAND -->
     <a class="brand" routerLink="/outreach-flow/home" aria-label="Go to OutreachFlow home">
       <div class="brand-icon">O</div>
 
@@ -11,7 +9,6 @@
       </div>
     </a>
 
-    <!-- NAVIGATION -->
     <nav class="sidebar-nav">
       <a
         routerLink="/outreach-flow/home"
@@ -48,7 +45,6 @@
       }
     </nav>
 
-    <!-- SIDEBAR FOOTER -->
     <div class="sidebar-footer">
       @if (isAdmin) {
         <button class="footer-link" (click)="goToAdminPortal()">
@@ -64,16 +60,13 @@
     </div>
   </aside>
 
-  <!-- MAIN CONTENT -->
   <main class="main-content">
-    <!-- TOP HEADER -->
     <header class="top-header">
       <div class="header-left">
         <h3>Welcome, {{ userName }}!</h3>
       </div>
 
       <div class="header-right">
-        <!-- WORKSPACE SELECTOR -->
         <div class="header-workspace-selector">
           <select
             aria-label="Select workspace"
@@ -82,14 +75,11 @@
             [disabled]="isLoading || workspaces.length === 0"
           >
             @for (workspace of workspaces; track workspace._id) {
-              <option [ngValue]="workspace._id">
-                {{ workspace.name }}
-              </option>
+              <option [ngValue]="workspace._id">{{ workspace.name }}</option>
             }
           </select>
         </div>
 
-        <!-- USER PROFILE -->
         <div class="profile-menu-container">
           <button
             class="user-profile"
@@ -119,7 +109,6 @@
                 <span>👤</span>
                 My Account
               </button>
-
               <button
                 type="button"
                 class="dropdown-item logout-item"
@@ -133,16 +122,13 @@
       </div>
     </header>
 
-    <!-- PAGE CONTENT -->
     <section class="page-content">
       @if (isLoading) {
         <div class="loading-message">Loading your workspace...</div>
       }
 
       @if (errorMessage) {
-        <div class="error-message">
-          {{ errorMessage }}
-        </div>
+        <div class="error-message">{{ errorMessage }}</div>
       }
 
       @if (selectedWorkspace) {
@@ -152,7 +138,6 @@
   </main>
 </div>
 
-<!-- LOGOUT CONFIRMATION MODAL -->
 @if (showLogoutConfirmation) {
   <div class="logout-modal-overlay" (click)="cancelLogout()">
     <div
@@ -163,14 +148,11 @@
       (click)="$event.stopPropagation()"
     >
       <div class="logout-modal-icon">!</div>
-
       <h2 id="logout-title">Confirm Logout</h2>
-
       <p>Are you sure you want to log out of OutreachFlow?</p>
 
       <div class="logout-modal-actions">
         <button type="button" class="cancel-logout-button" (click)="cancelLogout()">Cancel</button>
-
         <button type="button" class="confirm-logout-button" (click)="confirmLogout()">
           Yes, Logout
         </button>

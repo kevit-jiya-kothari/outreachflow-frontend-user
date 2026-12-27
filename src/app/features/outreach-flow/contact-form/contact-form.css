@@ -24,8 +24,6 @@
   color: #1e293b;
 }
 
-/* PAGE HEADER */
-
 .page-header {
   width: 100%;
   max-width: 900px;
@@ -61,8 +59,6 @@
   font-weight: 500;
 }
 
-/* BACK BUTTON */
-
 .back-button {
   display: inline-flex;
   align-items: center;
@@ -85,8 +81,6 @@
   border-color: #93c5fd;
 }
 
-/* MAIN FORM CARD */
-
 .form-card {
   width: 100%;
   max-width: 900px;
@@ -98,8 +92,6 @@
   border-radius: 11px;
   box-shadow: 0 4px 16px rgba(30, 41, 59, 0.055);
 }
-
-/* FORM CARD HEADING */
 
 .form-card > h2 {
   margin: 0;
@@ -119,8 +111,6 @@
   border-bottom: 1px solid #e8edf4;
 }
 
-/* FORM CONTENT */
-
 .form-card form {
   width: 100%;
   min-width: 0;
@@ -135,8 +125,6 @@
   width: 100%;
   min-width: 0;
 }
-
-/* INPUT GROUPS */
 
 .form-group {
   display: flex;
@@ -211,8 +199,6 @@
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
 }
 
-/* CONTACT TAGS - NORMAL FORM SECTION */
-
 .tags-group {
   grid-column: 1 / -1;
   width: 100%;
@@ -242,8 +228,6 @@
   line-height: 1.6;
   font-weight: 500;
 }
-
-/* TAG OPTIONS */
 
 .tag-options {
   display: flex;
@@ -295,8 +279,6 @@
   border-color: #c4b5fd;
 }
 
-/* VALIDATION MESSAGES */
-
 .form-group small,
 .form-group .error-text {
   display: block;
@@ -307,8 +289,6 @@
   line-height: 1.5;
   font-weight: 600;
 }
-
-/* FORM FOOTER */
 
 .form-actions {
   display: flex;
@@ -321,8 +301,6 @@
   padding-top: 20px;
   border-top: 1px solid #e2e8f0;
 }
-
-/* BUTTONS */
 
 .cancel-button,
 .submit-button {
@@ -371,8 +349,6 @@
   box-shadow: none;
 }
 
-/* ERROR MESSAGE */
-
 .error-message {
   margin: 0 26px 20px;
   padding: 12px 15px;
@@ -385,8 +361,6 @@
   font-weight: 600;
 }
 
-/* LOADING */
-
 .loading-message {
   padding: 30px;
   color: #475569;
@@ -394,8 +368,6 @@
   font-weight: 600;
   text-align: center;
 }
-
-/* RESPONSIVE */
 
 @media (max-width: 900px) {
   .contact-form-container {

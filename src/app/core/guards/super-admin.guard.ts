@@ -12,7 +12,6 @@ export const superAdminGuard: CanActivateFn = () => {
   }
 
   const isSuperAdmin = authService.isSuperAdmin();
-
   if (!isSuperAdmin) {
     router.navigate(['/outreach-flow/home']);
     return false;

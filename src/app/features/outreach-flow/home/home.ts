@@ -1,13 +1,9 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef, inject } from '@angular/core';
-
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
 import { Subscription, finalize, distinctUntilChanged } from 'rxjs';
-
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartData, ChartOptions } from 'chart.js';
-
 import { ApiService } from '../../../core/services/api.service';
 import { WorkspaceContextService } from '../../../core/services/workspace-context.service';
 
@@ -68,35 +64,26 @@ export class Home implements OnInit, OnDestroy {
   private readonly apiService = inject(ApiService);
   private readonly workspaceContextService = inject(WorkspaceContextService);
   private readonly cdr = inject(ChangeDetectorRef);
-
   private workspaceSubscription?: Subscription;
   private dashboardSubscription?: Subscription;
-
   private requestId = 0;
-
   dashboard: DashboardResponse | null = null;
-
   isLoading = false;
   errorMessage = '';
-
   startDate = '';
   endDate = '';
-
   campaignChartData: ChartData<'line'> = {
     labels: [],
     datasets: [],
   };
-
   messageChartData: ChartData<'bar'> = {
     labels: [],
     datasets: [],
   };
-
   contactsChartData: ChartData<'line'> = {
     labels: [],
     datasets: [],
   };
-
   chartOptions: ChartOptions<'line'> = {
     responsive: true,
     maintainAspectRatio: false,
@@ -114,7 +101,6 @@ export class Home implements OnInit, OnDestroy {
       },
     },
   };
-
   barChartOptions: ChartOptions<'bar'> = {
     responsive: true,
     maintainAspectRatio: false,
@@ -135,7 +121,6 @@ export class Home implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.setDefaultDateRange();
-
     this.workspaceSubscription = this.workspaceContextService.workspace$
       .pipe(
         distinctUntilChanged((previous, current) => previous?.workspaceId === current?.workspaceId),
@@ -144,13 +129,11 @@ export class Home implements OnInit, OnDestroy {
         if (!workspace) {
           this.requestId++;
           this.dashboardSubscription?.unsubscribe();
-
           this.dashboard = null;
           this.isLoading = false;
           this.cdr.markForCheck();
           return;
         }
-
         this.loadDashboard(workspace.workspaceId);
       });
   }
@@ -158,9 +141,7 @@ export class Home implements OnInit, OnDestroy {
   setDefaultDateRange(): void {
     const today = new Date();
     const sevenDaysAgo = new Date();
-
     sevenDaysAgo.setDate(today.getDate() - 6);
-
     this.startDate = this.formatDate(sevenDaysAgo);
     this.endDate = this.formatDate(today);
   }
@@ -169,7 +150,6 @@ export class Home implements OnInit, OnDestroy {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const day = String(date.getDate()).padStart(2, '0');
-
     return `${year}-${month}-${day}`;
   }
 
@@ -177,7 +157,6 @@ export class Home implements OnInit, OnDestroy {
     if (this.endDate && this.startDate > this.endDate) {
       this.endDate = this.startDate;
     }
-
     this.errorMessage = '';
   }
 
@@ -185,21 +164,17 @@ export class Home implements OnInit, OnDestroy {
     if (this.startDate && this.endDate < this.startDate) {
       this.startDate = this.endDate;
     }
-
     this.errorMessage = '';
   }
 
   private getDateLabels(): string[] {
     const labels: string[] = [];
-
     const current = new Date(`${this.startDate}T00:00:00`);
     const end = new Date(`${this.endDate}T00:00:00`);
-
     while (current <= end) {
       labels.push(this.formatDate(current));
       current.setDate(current.getDate() + 1);
     }
-
     return labels;
   }
 
@@ -210,26 +185,19 @@ export class Home implements OnInit, OnDestroy {
       this.cdr.markForCheck();
       return;
     }
-
     if (this.startDate > this.endDate) {
       this.errorMessage = 'End date cannot be before start date.';
       this.isLoading = false;
       this.cdr.markForCheck();
       return;
     }
-
     const currentRequestId = ++this.requestId;
-
     this.dashboardSubscription?.unsubscribe();
-
     this.isLoading = true;
     this.errorMessage = '';
-
     const startDate = this.startDate;
     const endDate = this.endDate;
-
     this.cdr.markForCheck();
-
     this.dashboardSubscription = this.apiService
       .get<DashboardResponse>(
         `api/home/dashboard?workspaceId=${workspaceId}&startDate=${startDate}&endDate=${endDate}`,
@@ -250,10 +218,8 @@ export class Home implements OnInit, OnDestroy {
           ) {
             return;
           }
-
           this.dashboard = response;
           this.updateCharts(response);
-
           this.cdr.markForCheck();
         },
 
@@ -261,10 +227,8 @@ export class Home implements OnInit, OnDestroy {
           if (currentRequestId !== this.requestId) {
             return;
           }
-
           this.dashboard = null;
           this.errorMessage = error?.error?.message || 'Unable to load dashboard data.';
-
           this.cdr.markForCheck();
         },
       });
@@ -272,27 +236,18 @@ export class Home implements OnInit, OnDestroy {
 
   private updateCharts(response: DashboardResponse): void {
     const labels = this.getDateLabels();
-
     const completedCampaigns = new Map(
       response.charts.completedCampaignsPerDay.map((item) => [item.date, item.count]),
     );
-
     const messagesByDate = new Map<string, { text: number; image: number }>();
-
     response.charts.messagesSentPerDay.forEach((item) => {
-      const existing = messagesByDate.get(item.date) || {
-        text: 0,
-        image: 0,
-      };
-
+      const existing = messagesByDate.get(item.date) || { text: 0, image: 0 };
       existing[item.type] = item.count;
       messagesByDate.set(item.date, existing);
     });
-
     const contactsReached = new Map(
       response.charts.contactsReachedPerDay.map((item) => [item.date, item.count]),
     );
-
     this.campaignChartData = {
       labels,
       datasets: [
@@ -308,7 +263,6 @@ export class Home implements OnInit, OnDestroy {
         },
       ],
     };
-
     this.messageChartData = {
       labels,
       datasets: [
@@ -326,7 +280,6 @@ export class Home implements OnInit, OnDestroy {
         },
       ],
     };
-
     this.contactsChartData = {
       labels,
       datasets: [
@@ -346,19 +299,16 @@ export class Home implements OnInit, OnDestroy {
 
   applyDateFilter(): void {
     const workspaceId = this.workspaceContextService.getWorkspaceId();
-
     if (!workspaceId) {
       this.errorMessage = 'Please select a workspace first.';
       this.cdr.markForCheck();
       return;
     }
-
     this.loadDashboard(workspaceId);
   }
 
   ngOnDestroy(): void {
     this.requestId++;
-
     this.workspaceSubscription?.unsubscribe();
     this.dashboardSubscription?.unsubscribe();
   }

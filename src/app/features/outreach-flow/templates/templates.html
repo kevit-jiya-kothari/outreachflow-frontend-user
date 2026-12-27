@@ -1,5 +1,4 @@
 <div class="templates-page">
-  <!-- PAGE HEADER -->
   <div class="page-header">
     <div>
       <h1>Message Templates</h1>
@@ -15,14 +14,6 @@
     }
   </div>
 
-  <!-- ROLE INFORMATION -->
-  <!-- @if (selectedRole) {
-    <div class="role-info">
-      Current Role: <strong>{{ selectedRole | titlecase }}</strong>
-    </div>
-  } -->
-
-  <!-- SUCCESS MESSAGE -->
   @if (successMessage) {
     <p class="success-message">
       <span class="message-icon">✓</span>
@@ -30,23 +21,17 @@
     </p>
   }
 
-  <!-- ERROR MESSAGE -->
   @if (errorMessage) {
-    <p class="error-message">
-      {{ errorMessage }}
-    </p>
+    <p class="error-message">{{ errorMessage }}</p>
   }
 
-  <!-- VIEWER MESSAGE -->
   @if (isViewer) {
     <p class="viewer-message">
       You have read-only access. You can view templates but cannot create, edit, or delete them.
     </p>
   }
 
-  <!-- TEMPLATES CARD -->
   <section class="templates-card">
-    <!-- TOOLBAR -->
     <div class="templates-toolbar">
       <div>
         <h2>All Templates</h2>
@@ -55,7 +40,6 @@
 
       <div class="template-filter">
         <label for="templateFilter">Filter by type</label>
-
         <select id="templateFilter" name="templateFilter" [(ngModel)]="selectedTemplateFilter">
           <option value="all">All Templates</option>
           <option value="text">Text Templates</option>
@@ -64,12 +48,10 @@
       </div>
     </div>
 
-    <!-- LOADING -->
     @if (isLoading) {
       <div class="loading-state">Loading templates...</div>
     }
 
-    <!-- TABLE -->
     @else if (filteredTemplates.length > 0) {
       <div class="table-container">
         <table class="templates-table">
@@ -81,7 +63,6 @@
               <th class="actions-column">Actions</th>
             </tr>
           </thead>
-
           <tbody>
             @for (template of filteredTemplates; track template._id; let i = $index) {
               <tr
@@ -93,14 +74,8 @@
                 (keydown.space)="$event.preventDefault(); viewTemplate(template._id)"
                 [attr.aria-label]="'View template ' + template.name"
               >
-                <td class="serial-number">
-                  {{ i + 1 }}
-                </td>
-
-                <td class="template-name">
-                  {{ template.name }}
-                </td>
-
+                <td class="serial-number">{{ i + 1 }}</td>
+                <td class="template-name">{{ template.name }}</td>
                 <td>
                   <span
                     class="template-type"
@@ -110,14 +85,12 @@
                     {{ template.type === 'text' ? 'Text' : 'Text & Image' }}
                   </span>
                 </td>
-
                 <td class="actions-column">
                   <div class="actions-cell" (click)="$event.stopPropagation()">
                     @if (canManageTemplates) {
                       <button type="button" class="edit-button" (click)="editTemplate(template)">
                         Edit
                       </button>
-
                       <button
                         type="button"
                         class="delete-button"
@@ -139,7 +112,6 @@
       <div class="table-footer">Showing {{ filteredTemplates.length }} templates</div>
     }
 
-    <!-- FILTER EMPTY STATE -->
     @else if (templates.length > 0) {
       <div class="empty-state">
         <h3>No templates found</h3>
@@ -147,11 +119,9 @@
       </div>
     }
 
-    <!-- NO TEMPLATES -->
     @else {
       <div class="empty-state">
         <h3>No templates yet</h3>
-
         <p>
           @if (canManageTemplates) {
             Create your first message template to get started.
@@ -173,8 +143,6 @@
     }
   </section>
 
-  <!-- VIEW TEMPLATE MODAL -->
-  <!-- VIEW TEMPLATE MODAL -->
   @if (showViewModal) {
     <div class="modal-overlay" (click)="closeViewModal()">
       <div
@@ -193,7 +161,6 @@
               <h2 id="templateDetailsTitle">Template Details</h2>
               <p>View your message template information.</p>
             </div>
-
             <button
               type="button"
               class="modal-close-button"
@@ -219,9 +186,7 @@
 
             <div class="detail-item">
               <span class="detail-label">Message Content</span>
-              <span class="detail-value message-content">
-                {{ selectedTemplate.content }}
-              </span>
+              <span class="detail-value message-content">{{ selectedTemplate.content }}</span>
             </div>
 
             @if (selectedTemplate.type === 'image' && selectedTemplate.imageUrl) {
@@ -244,7 +209,6 @@
     </div>
   }
 
-  <!-- DELETE CONFIRMATION MODAL -->
   @if (showDeleteModal && selectedTemplateForDelete) {
     <div class="modal-overlay" (click)="closeDeleteModal()">
       <div
@@ -255,14 +219,11 @@
         (click)="$event.stopPropagation()"
       >
         <div class="delete-icon">!</div>
-
         <h2 id="deleteTemplateTitle">Delete Template?</h2>
-
         <p>
           Are you sure you want to delete
           <strong>{{ selectedTemplateForDelete.name }}</strong>?
         </p>
-
         <p class="delete-warning">This action cannot be undone.</p>
 
         <div class="delete-modal-actions">
@@ -274,7 +235,6 @@
           >
             Cancel
           </button>
-
           <button
             type="button"
             class="confirm-delete-button"

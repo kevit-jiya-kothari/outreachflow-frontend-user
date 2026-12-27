@@ -16,8 +16,6 @@
   background: linear-gradient(135deg, #eff7fd 0%, #eaf4fc 50%, #f4f9fe 100%);
 }
 
-/* SIDEBAR */
-
 .sidebar {
   width: 260px;
   min-height: 100vh;
@@ -29,8 +27,6 @@
   padding: 26px 18px 20px;
   flex-shrink: 0;
 }
-
-/* BRAND */
 
 .brand {
   display: flex;
@@ -74,8 +70,6 @@
   color: #7594af;
   margin: 5px 0 0;
 }
-
-/* NAVIGATION */
 
 .nav-heading {
   font-size: 10px;
@@ -123,8 +117,6 @@
   flex-shrink: 0;
 }
 
-/* SIDEBAR FOOTER */
-
 .sidebar-footer {
   margin-top: auto;
 }
@@ -171,15 +163,11 @@
   line-height: 1.6;
 }
 
-/* MAIN CONTENT */
-
 .main-content {
   flex: 1;
   min-width: 0;
   background: linear-gradient(145deg, #f1f8fe 0%, #edf6fd 100%);
 }
-
-/* HEADER */
 
 .top-header {
   min-height: 82px;
@@ -207,8 +195,6 @@
   justify-content: flex-end;
   gap: 18px;
 }
-
-/* WORKSPACE SELECTOR */
 
 .header-workspace-selector select {
   min-width: 170px;
@@ -239,8 +225,6 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
-
-/* USER PROFILE */
 
 .profile-menu-container {
   position: relative;
@@ -300,8 +284,6 @@
   margin-left: 3px;
 }
 
-/* PROFILE DROPDOWN */
-
 .profile-dropdown {
   position: absolute;
   top: calc(100% + 10px);
@@ -354,8 +336,6 @@
   color: #c43e4b;
 }
 
-/* PAGE CONTENT */
-
 .page-content {
   min-height: calc(100vh - 82px);
   padding: 32px 35px;
@@ -368,8 +348,6 @@
   padding: 15px 0;
 }
 
-/* ERROR MESSAGE */
-
 .error-message {
   padding: 13px 16px;
   margin-bottom: 20px;
@@ -380,8 +358,6 @@
   font-size: 13px;
   font-weight: 600;
 }
-
-/* DROPDOWN ANIMATION */
 
 @keyframes dropdownAppear {
   from {
@@ -394,8 +370,6 @@
     transform: translateY(0);
   }
 }
-
-/* RESPONSIVE DESIGN */
 
 @media (max-width: 900px) {
   .sidebar {
@@ -524,8 +498,6 @@
     font-size: 11px;
   }
 }
-
-/* LOGOUT CONFIRMATION MODAL */
 
 .logout-modal-overlay {
   position: fixed;

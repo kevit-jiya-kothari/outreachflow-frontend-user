@@ -1,5 +1,4 @@
 <div class="dashboard-container">
-  <!-- Dashboard Header -->
   <div class="dashboard-heading">
     <div>
       <h1>Dashboard Overview</h1>
@@ -28,25 +27,21 @@
           (change)="onEndDateChange()"
         />
       </div>
-
       <button class="filter-button" (click)="applyDateFilter()">Apply Filter</button>
     </div>
   </div>
 
-  <!-- Loading -->
   <div class="loading-state" *ngIf="isLoading">
     <div class="loader"></div>
     <p>Loading dashboard...</p>
   </div>
 
-  <!-- Error -->
   <div class="error-state" *ngIf="errorMessage">
     {{ errorMessage }}
     <button (click)="applyDateFilter()">Retry</button>
   </div>
 
   <ng-container *ngIf="dashboard && !isLoading">
-    <!-- Summary Cards -->
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-top">
@@ -85,7 +80,6 @@
       </div>
     </div>
 
-    <!-- Charts Row 1 -->
     <div class="charts-grid">
       <div class="dashboard-card chart-card">
         <div class="card-heading">
@@ -118,7 +112,6 @@
       </div>
     </div>
 
-    <!-- Charts Row 2 -->
     <div class="dashboard-card chart-card contacts-chart-card">
       <div class="card-heading">
         <div>
@@ -134,16 +127,14 @@
       </div>
     </div>
 
-    <!-- Tables -->
     <div class="tables-grid">
-      <!-- Recent Campaigns -->
       <div class="dashboard-card table-card">
         <div class="card-heading">
           <div>
             <h3>Recent Campaigns</h3>
             <p>Your latest five campaigns</p>
           </div>
-          <span class="table-count"> {{ dashboard.recentCampaigns.length }} Campaigns </span>
+          <span class="table-count">{{ dashboard.recentCampaigns.length }} Campaigns</span>
         </div>
 
         <div class="table-wrapper">
@@ -155,20 +146,15 @@
                 <th>Status</th>
               </tr>
             </thead>
-
             <tbody>
               <tr *ngFor="let campaign of dashboard.recentCampaigns">
                 <td class="campaign-name">{{ campaign.name }}</td>
-
                 <td>
                   <div class="tag-list">
-                    <span class="tag" *ngFor="let tag of campaign.targetTags">
-                      {{ tag }}
-                    </span>
+                    <span class="tag" *ngFor="let tag of campaign.targetTags">{{ tag }}</span>
                     <span *ngIf="!campaign.targetTags.length">—</span>
                   </div>
                 </td>
-
                 <td>
                   <span class="status-badge" [ngClass]="campaign.status">
                     {{ campaign.status }}
@@ -184,7 +170,6 @@
         </div>
       </div>
 
-      <!-- Top Tags -->
       <div class="dashboard-card table-card">
         <div class="card-heading">
           <div>
@@ -197,7 +182,6 @@
         <div class="top-tags-list">
           <div class="top-tag-item" *ngFor="let tag of dashboard.topTags; let i = index">
             <div class="tag-rank">{{ i + 1 }}</div>
-
             <div class="tag-information">
               <div class="tag-information-heading">
                 <span>{{ tag.tag }}</span>

@@ -12,18 +12,14 @@ export interface WorkspaceContext {
 export class WorkspaceContextService {
   private readonly workspaceIdKey = 'selected_workspace_id';
   private readonly workspaceRoleKey = 'selected_workspace_role';
-
   private readonly workspaceSubject = new BehaviorSubject<WorkspaceContext | null>(
     this.getInitialWorkspace(),
   );
-
-  // Observable that other components can subscribe to
   readonly workspace$ = this.workspaceSubject.asObservable();
 
   private getInitialWorkspace(): WorkspaceContext | null {
     const workspaceId = localStorage.getItem(this.workspaceIdKey);
     const role = localStorage.getItem(this.workspaceRoleKey) as 'editor' | 'viewer' | null;
-
     if (!workspaceId || !role) {
       return null;
     }
@@ -34,7 +30,6 @@ export class WorkspaceContextService {
   setWorkspace(workspaceId: string, role: 'editor' | 'viewer'): void {
     localStorage.setItem(this.workspaceIdKey, workspaceId);
     localStorage.setItem(this.workspaceRoleKey, role);
-
     this.workspaceSubject.next({ workspaceId, role });
   }
 
@@ -49,7 +44,6 @@ export class WorkspaceContextService {
   clearWorkspace(): void {
     localStorage.removeItem(this.workspaceIdKey);
     localStorage.removeItem(this.workspaceRoleKey);
-
     this.workspaceSubject.next(null);
   }
 }

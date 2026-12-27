@@ -17,7 +17,6 @@ export class SelectWorkspace {
 
   constructor(private readonly router: Router) {
     const storedWorkspaces = sessionStorage.getItem('workspace_memberships');
-
     if (storedWorkspaces) {
       this.workspaces = JSON.parse(storedWorkspaces) as UserWorkspace[];
     }
@@ -25,9 +24,7 @@ export class SelectWorkspace {
 
   selectWorkspace(membership: UserWorkspace): void {
     this.workspaceContextService.setWorkspace(membership.workspaceId._id, membership.role);
-
     sessionStorage.removeItem('workspace_memberships');
-
     this.router.navigate(['/outreach-flow/home']);
   }
 }

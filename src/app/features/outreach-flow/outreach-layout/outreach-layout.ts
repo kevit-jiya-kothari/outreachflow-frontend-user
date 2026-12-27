@@ -6,13 +6,10 @@ import {
   ChangeDetectorRef,
   HostListener,
 } from '@angular/core';
-
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
-
 import { ApiService } from '../../../core/services/api.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { WorkspaceContextService } from '../../../core/services/workspace-context.service';
@@ -41,22 +38,15 @@ export class OutreachLayout implements OnInit, OnDestroy {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly authService = inject(AuthService);
   private readonly workspaceContextService = inject(WorkspaceContextService);
-
   private userNameSubscription?: Subscription;
-
   workspaces: Workspace[] = [];
   private memberships: WorkspaceMember[] = [];
-
   userName = 'User';
-
   selectedWorkspaceId = '';
   selectedWorkspace: Workspace | null = null;
-
   selectedRole: 'admin' | 'editor' | 'viewer' | null = null;
-
   isLoading = false;
   errorMessage = '';
-
   showProfileMenu = false;
   showLogoutConfirmation = false;
 
@@ -65,12 +55,10 @@ export class OutreachLayout implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    // Subscribe to live username changes.
     this.userNameSubscription = this.authService.userName$.subscribe((name) => {
       this.userName = name;
       this.cdr.detectChanges();
     });
-
     this.loadWorkspaces();
   }
 
@@ -81,23 +69,17 @@ export class OutreachLayout implements OnInit, OnDestroy {
   loadWorkspaces(): void {
     this.isLoading = true;
     this.errorMessage = '';
-
     this.apiService.get<WorkspaceMember[]>('api/workspace-members/my-workspaces').subscribe({
       next: (response: WorkspaceMember[]) => {
         this.memberships = response.filter(
           (item: WorkspaceMember) => item.workspaceId && item.workspaceId._id,
         );
-
         this.workspaces = this.memberships.map((item: WorkspaceMember) => item.workspaceId);
-
         const savedWorkspaceId = this.workspaceContextService.getWorkspaceId();
-
         const savedMembership = this.memberships.find(
           (item) => item.workspaceId._id === savedWorkspaceId,
         );
-
         const workspaceToSelect = savedMembership ?? this.memberships[0];
-
         if (workspaceToSelect) {
           this.selectWorkspace(workspaceToSelect.workspaceId._id);
         } else {
@@ -106,7 +88,6 @@ export class OutreachLayout implements OnInit, OnDestroy {
           this.selectedRole = null;
           this.workspaceContextService.clearWorkspace();
         }
-
         this.isLoading = false;
         this.cdr.detectChanges();
       },
@@ -121,20 +102,16 @@ export class OutreachLayout implements OnInit, OnDestroy {
 
   selectWorkspace(workspaceId: string): void {
     const membership = this.findMembership(workspaceId);
-
     if (!membership) {
       return;
     }
-
     this.selectedWorkspaceId = membership.workspaceId._id;
     this.selectedWorkspace = membership.workspaceId;
     this.selectedRole = membership.role;
-
     this.workspaceContextService.setWorkspace(
       membership.workspaceId._id,
       membership.role as 'editor' | 'viewer',
     );
-
     this.cdr.detectChanges();
   }
 
@@ -150,7 +127,6 @@ export class OutreachLayout implements OnInit, OnDestroy {
     if (!this.isAdmin) {
       return;
     }
-
     this.router.navigate(['/admin/workspaces']);
   }
 
@@ -169,17 +145,14 @@ export class OutreachLayout implements OnInit, OnDestroy {
 
   confirmLogout(): void {
     this.showLogoutConfirmation = false;
-
     this.authService.logout();
     this.workspaceContextService.clearWorkspace();
-
     this.router.navigate(['/login']);
   }
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     const target = event.target;
-
     if (target instanceof Element && !target.closest('.profile-menu-container')) {
       this.showProfileMenu = false;
     }

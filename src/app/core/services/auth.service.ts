@@ -46,11 +46,9 @@ export interface AuthMessageResponse {
 export class AuthService {
   private readonly apiService = inject(ApiService);
   private readonly tokenKey = 'access_token';
-
   private readonly userNameSubject = new BehaviorSubject<string>(
     localStorage.getItem('user_name') ?? 'User',
   );
-
   readonly userName$ = this.userNameSubject.asObservable();
 
   login(data: LoginRequest): Observable<LoginResponse> {
@@ -60,7 +58,6 @@ export class AuthService {
         localStorage.setItem('is_super_admin', String(response.user.isSuperAdmin));
         localStorage.setItem('user_name', response.user.name);
         localStorage.setItem('user_email', response.user.email);
-
         this.userNameSubject.next(response.user.name);
       }),
     );
@@ -82,9 +79,7 @@ export class AuthService {
     localStorage.removeItem('user_email');
     localStorage.removeItem('selected_workspace_id');
     localStorage.removeItem('selected_workspace_role');
-
     sessionStorage.removeItem('workspace_memberships');
-
     this.userNameSubject.next('User');
   }
 
@@ -106,14 +101,12 @@ export class AuthService {
 
   getUserId(): string | null {
     const token = this.getToken();
-
     if (!token) {
       return null;
     }
 
     try {
       const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-
       return payload.sub ?? null;
     } catch {
       return null;

@@ -12,8 +12,6 @@
   box-sizing: border-box;
 }
 
-/* MAIN PAGE */
-
 .template-form-page {
   width: 100%;
   min-width: 0;
@@ -22,8 +20,6 @@
   background: #f1f5f9;
   color: #1e293b;
 }
-
-/* PAGE HEADER */
 
 .page-header {
   display: flex;
@@ -64,8 +60,6 @@
   font-weight: 500;
 }
 
-/* BACK BUTTON */
-
 .back-button {
   display: inline-flex;
   align-items: center;
@@ -89,8 +83,6 @@
   background: #eff6ff;
   color: #1d4ed8;
 }
-
-/* ERROR MESSAGE */
 
 .error-message {
   display: flex;
@@ -120,8 +112,6 @@
   font-weight: 800;
 }
 
-/* LOADING */
-
 .loading-state {
   width: 100%;
   padding: 45px 20px;
@@ -134,8 +124,6 @@
   font-weight: 600;
 }
 
-/* FORM CARD */
-
 .form-card {
   width: 100%;
   max-width: none;
@@ -146,8 +134,6 @@
   border-radius: 9px;
   box-shadow: 0 3px 12px rgba(30, 41, 59, 0.045);
 }
-
-/* FORM CARD HEADER */
 
 .form-card-header {
   display: flex;
@@ -186,8 +172,6 @@
   font-weight: 500;
 }
 
-/* FORM BODY */
-
 .form-card form {
   width: 100%;
   padding: 25px 26px;
@@ -210,8 +194,6 @@
   margin-bottom: 0;
 }
 
-/* LABELS */
-
 .form-group label {
   margin-bottom: 8px;
   color: #263b63;
@@ -222,8 +204,6 @@
 .form-group label span {
   color: #dc2626;
 }
-
-/* INPUTS AND SELECT */
 
 .form-group input,
 .form-group select,
@@ -265,8 +245,6 @@
   line-height: 1.7;
 }
 
-/* MESSAGE CONTENT */
-
 .content-group {
   margin-top: 23px;
 }
@@ -279,8 +257,6 @@
   line-height: 1.5;
   font-weight: 500;
 }
-
-/* IMAGE UPLOAD */
 
 .image-group {
   margin-top: 23px;
@@ -312,8 +288,6 @@
 .image-group input[type='file']::file-selector-button:hover {
   background: #bfdbfe;
 }
-
-/* IMAGE PREVIEW */
 
 .image-preview-container {
   margin-top: 17px;
@@ -349,8 +323,6 @@
   overflow-wrap: anywhere;
 }
 
-/* REMOVE IMAGE */
-
 .remove-image-button {
   margin-top: 12px;
   padding: 8px 12px;
@@ -369,8 +341,6 @@
   background: #fecaca;
 }
 
-/* FORM ACTIONS */
-
 .form-actions {
   display: flex;
   align-items: center;
@@ -380,8 +350,6 @@
   padding-top: 20px;
   border-top: 1px solid #e2e8f0;
 }
-
-/* CANCEL BUTTON */
 
 .cancel-button {
   display: inline-flex;
@@ -403,8 +371,6 @@
 .cancel-button:hover {
   background: #f1f5f9;
 }
-
-/* SUBMIT BUTTON */
 
 .submit-button {
   display: inline-flex;
@@ -432,8 +398,6 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
-
-/* RESPONSIVE */
 
 @media (max-width: 900px) {
   .template-form-page {

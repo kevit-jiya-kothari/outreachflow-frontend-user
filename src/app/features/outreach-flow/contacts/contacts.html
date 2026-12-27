@@ -45,11 +45,7 @@
     } @else if (filteredContacts.length === 0) {
       <div class="empty-state">
         <div class="empty-icon">♙</div>
-
-        <h3>
-          {{ searchPhone ? 'No matching contacts found' : 'No contacts yet' }}
-        </h3>
-
+        <h3>{{ searchPhone ? 'No matching contacts found' : 'No contacts yet' }}</h3>
         <p>
           {{
             searchPhone
@@ -77,7 +73,6 @@
               }
             </tr>
           </thead>
-
           <tbody>
             @for (contact of filteredContacts; track trackContact($index, contact)) {
               <tr
@@ -90,13 +85,9 @@
                 (keydown.space)="$event.preventDefault(); viewContact(contact)"
               >
                 <td class="serial-number">{{ $index + 1 }}</td>
-
                 <td class="contact-name">{{ contact.name }}</td>
-
                 <td>{{ contact.email }}</td>
-
                 <td>{{ contact.phone }}</td>
-
                 <td>
                   <div class="tags-container">
                     @if (contact.tags?.length) {
@@ -126,7 +117,6 @@
                       >
                         Edit
                       </button>
-
                       <button
                         type="button"
                         class="delete-button"
@@ -150,7 +140,6 @@
   </div>
 </div>
 
-<!-- CONTACT DETAILS MODAL -->
 @if (showDetailsModal && selectedContact) {
   <div class="modal-overlay" (click)="closeDetailsModal()">
     <div
@@ -165,7 +154,6 @@
           <h2 id="contact-details-title">Contact Details</h2>
           <p>View the complete contact information.</p>
         </div>
-
         <button
           type="button"
           class="modal-close-button"
@@ -220,14 +208,11 @@
   </div>
 }
 
-<!-- DELETE CONFIRMATION MODAL -->
 @if (showDeleteModal && selectedContactForDelete) {
   <div class="modal-overlay" (click)="closeDeleteModal()">
     <div class="delete-modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
       <div class="delete-icon">!</div>
-
       <h2>Delete Contact?</h2>
-
       <p>
         Are you sure you want to delete
         <strong>{{ selectedContactForDelete.name }}</strong>? This action cannot be undone.
@@ -242,7 +227,6 @@
         >
           Cancel
         </button>
-
         <button
           type="button"
           class="confirm-delete-button"

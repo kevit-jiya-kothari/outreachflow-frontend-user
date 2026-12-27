@@ -4,7 +4,6 @@
   <div class="cloud cloud-two"></div>
   <div class="cloud cloud-three"></div>
 
-  <!-- BRAND -->
   <header class="user-header">
     <a class="user-brand" routerLink="/login">
       <div class="brand-icon">O</div>
@@ -14,7 +13,6 @@
     <span class="header-caption">SMARTER OUTREACH. BETTER RESULTS.</span>
   </header>
 
-  <!-- LOGIN CARD -->
   <main class="login-main">
     <section class="user-login-card">
       <div class="login-icon">
@@ -27,13 +25,10 @@
       </div>
 
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-        <!-- EMAIL -->
         <div class="form-group">
           <label for="user-email">Email address</label>
-
           <div class="input-wrapper">
             <span class="input-icon">✉</span>
-
             <input
               id="user-email"
               type="email"
@@ -54,13 +49,10 @@
           }
         </div>
 
-        <!-- PASSWORD -->
         <div class="form-group">
           <label for="user-password">Password</label>
-
           <div class="input-wrapper">
             <span class="input-icon">◇</span>
-
             <input
               id="user-password"
               [type]="showPassword ? 'text' : 'password'"
@@ -68,7 +60,6 @@
               placeholder="Enter your password"
               autocomplete="current-password"
             />
-
             <button
               type="button"
               class="password-toggle"
@@ -84,12 +75,10 @@
           }
         </div>
 
-        <!-- FORGOT PASSWORD -->
         <div class="forgot-password">
           <a routerLink="/forgot-password">Forgot password?</a>
         </div>
 
-        <!-- ERROR -->
         @if (errorMessage) {
           <div class="login-error" role="alert">
             <span>!</span>
@@ -97,7 +86,6 @@
           </div>
         }
 
-        <!-- SUBMIT -->
         <button type="submit" class="user-login-button" [disabled]="isLoading">
           {{ isLoading ? 'Signing in...' : 'Sign in' }}
         </button>

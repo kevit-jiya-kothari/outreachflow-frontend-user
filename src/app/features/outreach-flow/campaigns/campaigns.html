@@ -1,5 +1,4 @@
 <div class="campaigns-page">
-  <!-- PAGE HEADER -->
   <div class="page-header">
     <div class="header-title">
       <h1>Campaigns</h1>
@@ -13,28 +12,19 @@
     }
   </div>
 
-  <!-- SUCCESS MESSAGE -->
   @if (successMessage) {
-    <div class="success-message">
-      {{ successMessage }}
-    </div>
+    <div class="success-message">{{ successMessage }}</div>
   }
 
-  <!-- ERROR MESSAGE -->
   @if (errorMessage) {
-    <div class="error-message">
-      {{ errorMessage }}
-    </div>
+    <div class="error-message">{{ errorMessage }}</div>
   }
 
-  <!-- VIEWER MESSAGE -->
   @if (selectedRole === 'viewer') {
     <div class="viewer-message">You have read-only access to campaigns.</div>
   }
 
-  <!-- CAMPAIGNS CARD -->
   <div class="campaigns-card">
-    <!-- TOOLBAR -->
     <div class="campaigns-toolbar">
       <div>
         <h2>All Campaigns</h2>
@@ -46,16 +36,13 @@
       </div>
     </div>
 
-    <!-- LOADING -->
     @if (isLoading) {
       <div class="loading-state">Loading campaigns...</div>
     }
 
-    <!-- EMPTY STATE -->
     @else if (filteredCampaigns.length === 0) {
       <div class="empty-state">
         <h3>No campaigns found</h3>
-
         <p>
           {{
             searchTerm
@@ -66,7 +53,6 @@
       </div>
     }
 
-    <!-- CAMPAIGNS TABLE -->
     @else {
       <div class="table-responsive">
         <table class="campaigns-table">
@@ -84,34 +70,23 @@
               }
             </tr>
           </thead>
-
           <tbody>
             @for (campaign of filteredCampaigns; track trackByCampaignId($index, campaign)) {
               <tr class="clickable-row" (click)="viewCampaign(campaign)">
-                <td class="campaign-name">
-                  {{ campaign.name }}
-                </td>
-
-                <td>
-                  {{ getTemplateName(campaign) }}
-                </td>
-
+                <td class="campaign-name">{{ campaign.name }}</td>
+                <td>{{ getTemplateName(campaign) }}</td>
                 <td>
                   <div class="tags-list">
                     @for (tag of campaign.targetTags; track tag) {
-                      <span class="tag-badge">
-                        {{ tag | titlecase }}
-                      </span>
+                      <span class="tag-badge">{{ tag | titlecase }}</span>
                     }
                   </div>
                 </td>
-
                 <td>
                   <span class="status-badge" [ngClass]="getStatusClass(campaign.status)">
                     {{ campaign.status | titlecase }}
                   </span>
                 </td>
-
                 <td>
                   @if (campaign.scheduledAt) {
                     {{ campaign.scheduledAt | date: 'medium' }}
@@ -119,10 +94,7 @@
                     <span class="muted-text">Not scheduled</span>
                   }
                 </td>
-
-                <td>
-                  {{ campaign.createdAt ? (campaign.createdAt | date: 'mediumDate') : '-' }}
-                </td>
+                <td>{{ campaign.createdAt ? (campaign.createdAt | date: 'mediumDate') : '-' }}</td>
 
                 @if (canManageCampaigns) {
                   <td>
@@ -144,7 +116,6 @@
                       >
                         Copy
                       </button>
-
                       <button
                         type="button"
                         class="delete-button"
@@ -163,11 +134,9 @@
     }
   </div>
 
-  <!-- CAMPAIGN DETAILS MODAL -->
   @if (showViewModal && selectedCampaign) {
     <div class="modal-overlay" (click)="closeViewModal()">
       <div class="campaign-details-modal" (click)="$event.stopPropagation()">
-        <!-- MODAL HEADER -->
         <div class="modal-header">
           <h2>Campaign Details</h2>
 
@@ -181,33 +150,23 @@
           </button>
         </div>
 
-        <!-- DETAILS -->
         <div class="details-content">
           <div class="detail-item">
             <span class="detail-label">Campaign Name</span>
-
-            <span class="detail-value">
-              {{ selectedCampaign.name }}
-            </span>
+            <span class="detail-value">{{ selectedCampaign.name }}</span>
           </div>
 
           <div class="detail-item">
             <span class="detail-label">Template</span>
-
-            <span class="detail-value">
-              {{ getTemplateName(selectedCampaign) }}
-            </span>
+            <span class="detail-value">{{ getTemplateName(selectedCampaign) }}</span>
           </div>
 
           <div class="detail-item">
             <span class="detail-label">Target Tags</span>
-
             <span class="detail-value">
               <span class="tags-list">
                 @for (tag of selectedCampaign.targetTags; track tag) {
-                  <span class="tag-badge">
-                    {{ tag | titlecase }}
-                  </span>
+                  <span class="tag-badge">{{ tag | titlecase }}</span>
                 }
               </span>
             </span>
@@ -215,7 +174,6 @@
 
           <div class="detail-item">
             <span class="detail-label">Status</span>
-
             <span class="detail-value">
               <span class="status-badge" [ngClass]="getStatusClass(selectedCampaign.status)">
                 {{ selectedCampaign.status | titlecase }}
@@ -225,7 +183,6 @@
 
           <div class="detail-item">
             <span class="detail-label">Scheduled At</span>
-
             <span class="detail-value">
               {{
                 selectedCampaign.scheduledAt
@@ -237,14 +194,12 @@
 
           <div class="detail-item">
             <span class="detail-label">Created At</span>
-
             <span class="detail-value">
               {{ selectedCampaign.createdAt ? (selectedCampaign.createdAt | date: 'medium') : '-' }}
             </span>
           </div>
         </div>
 
-        <!-- MODAL FOOTER -->
         <div class="modal-footer">
           @if (canManageCampaigns) {
             <button
@@ -262,11 +217,9 @@
     </div>
   }
 
-  <!-- DELETE CONFIRMATION MODAL -->
   @if (showDeleteModal && campaignToDelete) {
     <div class="modal-overlay" (click)="closeDeleteModal()">
       <div class="delete-confirmation-modal" (click)="$event.stopPropagation()">
-        <!-- DELETE HEADER -->
         <div class="modal-header">
           <h2>Delete Campaign</h2>
 
@@ -281,16 +234,13 @@
           </button>
         </div>
 
-        <!-- DELETE CONTENT -->
         <div class="delete-modal-content">
           <p>
             Are you sure you want to delete
             <strong>{{ campaignToDelete.name }}</strong>?
           </p>
-
           <p class="warning-text">This action cannot be undone.</p>
 
-          <!-- DELETE ACTIONS -->
           <div class="modal-footer">
             <button
               type="button"
@@ -300,7 +250,6 @@
             >
               Cancel
             </button>
-
             <button
               type="button"
               class="confirm-delete-button"

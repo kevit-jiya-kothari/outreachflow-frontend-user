@@ -4,7 +4,6 @@
       <h1>Campaign Messages</h1>
       <p>Generate, send and track messages sent to your campaign recipients.</p>
     </div>
-
     <button type="button" class="back-button" (click)="goBack()">Back to Campaigns</button>
   </div>
 
@@ -75,7 +74,6 @@
           >
             {{ isGenerating ? 'Generating...' : 'Generate Messages' }}
           </button>
-
           <button
             type="button"
             class="send-button"
@@ -124,31 +122,19 @@
               <th>Error</th>
             </tr>
           </thead>
-
           <tbody>
             @for (message of messages; track trackByMessageId($index, message)) {
               <tr>
                 <td class="recipient-name">{{ message.recipientName }}</td>
-
                 <td>{{ message.recipientEmail }}</td>
-
-                <td class="message-content">
-                  {{ message.content }}
-                </td>
-
+                <td class="message-content">{{ message.content }}</td>
                 <td>
                   <span class="status-badge" [ngClass]="getStatusClass(message.status)">
                     {{ message.status | titlecase }}
                   </span>
                 </td>
-
-                <td>
-                  {{ message.sentAt ? (message.sentAt | date: 'medium') : '-' }}
-                </td>
-
-                <td class="error-text">
-                  {{ message.errorMessage || '-' }}
-                </td>
+                <td>{{ message.sentAt ? (message.sentAt | date: 'medium') : '-' }}</td>
+                <td class="error-text">{{ message.errorMessage || '-' }}</td>
               </tr>
             }
           </tbody>
@@ -178,7 +164,6 @@
             Are you sure you want to send this campaign to
             <strong>{{ pendingCount }} recipients</strong>?
           </p>
-
           <p class="warning-text">
             Emails will be sent to the contact email addresses generated for this campaign. This
             action cannot be undone.
@@ -187,7 +172,6 @@
 
         <div class="modal-footer">
           <button type="button" class="cancel-button" (click)="closeSendModal()">Cancel</button>
-
           <button type="button" class="confirm-send-button" (click)="sendCampaign()">
             Confirm & Send
           </button>

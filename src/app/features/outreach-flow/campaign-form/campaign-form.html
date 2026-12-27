@@ -24,9 +24,7 @@
     <div *ngIf="isLoading" class="loading-state">Loading campaign details...</div>
 
     <form *ngIf="!isLoading" #campaignForm="ngForm" (ngSubmit)="saveCampaign()" novalidate>
-      <div *ngIf="errorMessage" class="error-message">
-        {{ errorMessage }}
-      </div>
+      <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
 
       <div class="form-group">
         <label for="campaignName">Campaign Name <span>*</span></label>
@@ -49,7 +47,6 @@
             {{ template.name }}
           </option>
         </select>
-
         <small *ngIf="templates.length === 0" class="field-hint">
           No templates are available in this workspace.
         </small>
@@ -91,7 +88,6 @@
         <button type="button" class="cancel-button" (click)="cancel()" [disabled]="isSaving">
           Cancel
         </button>
-
         <button type="submit" class="submit-button" [disabled]="isSaving">
           {{ isSaving ? 'Saving...' : isEditMode ? 'Update Campaign' : 'Create Campaign' }}
         </button>

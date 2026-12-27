@@ -51,10 +51,8 @@ export class LoginUser {
         switchMap((response) => {
           if (response.user.isSuperAdmin) {
             this.authService.logout();
-
             this.errorMessage =
               'This is an administrator account. Please sign in through the Admin Portal.';
-
             return EMPTY;
           }
 
@@ -62,36 +60,28 @@ export class LoginUser {
             tap((workspaces) => {
               if (workspaces.length === 0) {
                 this.authService.logout();
-
                 this.errorMessage =
                   'No workspace access assigned. Please contact your administrator.';
-
                 return;
               }
 
               if (workspaces.length === 1) {
                 sessionStorage.removeItem('workspace_memberships');
-
                 const membership = workspaces[0];
-
                 this.workspaceContextService.setWorkspace(
                   membership.workspaceId._id,
                   membership.role,
                 );
-
                 this.router.navigate(['/outreach-flow/home']);
                 return;
               }
 
               sessionStorage.setItem('workspace_memberships', JSON.stringify(workspaces));
-
               this.router.navigate(['/select-workspace']);
             }),
             catchError(() => {
               this.authService.logout();
-
               this.errorMessage = 'Unable to retrieve your workspaces. Please try again.';
-
               return EMPTY;
             }),
           );

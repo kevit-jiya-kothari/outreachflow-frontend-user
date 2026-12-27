@@ -50,8 +50,6 @@
   font-weight: 500;
 }
 
-/* DATE FILTER */
-
 .date-filter {
   display: flex;
   align-items: flex-end;
@@ -130,9 +128,7 @@
   border: 1px solid #e9edf5;
   border-radius: 15px;
   box-shadow: 0 3px 14px rgba(15, 23, 42, 0.025);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .stat-card::after {
@@ -211,10 +207,6 @@
   font-weight: 500;
 }
 
-/* =========================================
-   DASHBOARD CARDS
-========================================= */
-
 .dashboard-card {
   min-width: 0;
   background: #ffffff;
@@ -227,10 +219,6 @@
 .dashboard-card:hover {
   box-shadow: 0 7px 22px rgba(15, 23, 42, 0.045);
 }
-
-/* =========================================
-   CHART LAYOUT
-========================================= */
 
 .charts-grid {
   display: grid;
@@ -299,10 +287,6 @@
   height: 280px;
 }
 
-/* =========================================
-   TABLE LAYOUT
-========================================= */
-
 .tables-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
@@ -332,8 +316,6 @@
   font-weight: 700;
   white-space: nowrap;
 }
-
-/* TABLE */
 
 .table-wrapper {
   width: 100%;
@@ -382,8 +364,6 @@
   font-weight: 700 !important;
 }
 
-/* TARGET TAGS */
-
 .tag-list {
   display: flex;
   align-items: center;
@@ -402,8 +382,6 @@
   font-weight: 700;
   text-transform: capitalize;
 }
-
-/* CAMPAIGN STATUS */
 
 .status-badge {
   display: inline-flex;

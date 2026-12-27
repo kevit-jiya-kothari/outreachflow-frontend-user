@@ -28,7 +28,6 @@ export class ActivateAccount {
 
   constructor() {
     this.token = this.route.snapshot.queryParamMap.get('token') ?? '';
-
     if (!this.token) {
       this.errorMessage = 'Invalid activation link. Token is missing.';
     }
@@ -65,7 +64,6 @@ export class ActivateAccount {
         next: (response) => {
           this.isLoading = false;
           this.successMessage = response.message;
-
           setTimeout(() => {
             this.router.navigate(['/login']);
           }, 2000);
