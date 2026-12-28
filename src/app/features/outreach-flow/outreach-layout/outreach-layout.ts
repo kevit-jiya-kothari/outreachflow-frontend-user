@@ -1,50 +1,53 @@
 import {
   Component,
   OnInit,
-  OnDestroy,
   inject,
   ChangeDetectorRef,
   HostListener,
+  DestroyRef,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { Subscription } from 'rxjs';
+import { interval } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ApiService } from '../../../core/services/api.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { WorkspaceContextService } from '../../../core/services/workspace-context.service';
-
 interface Workspace {
   _id: string;
   name: string;
   slug: string;
 }
-
 interface WorkspaceMember {
   _id: string;
   workspaceId: Workspace;
-  role: 'admin' | 'editor' | 'viewer';
+  role: 'editor' | 'viewer';
 }
-
 @Component({
   selector: 'app-outreach-layout',
   imports: [CommonModule, FormsModule, RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './outreach-layout.html',
   styleUrl: './outreach-layout.css',
 })
-export class OutreachLayout implements OnInit, OnDestroy {
+export class OutreachLayout implements OnInit {
   private readonly apiService = inject(ApiService);
   private readonly router = inject(Router);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly authService = inject(AuthService);
   private readonly workspaceContextService = inject(WorkspaceContextService);
-  private userNameSubscription?: Subscription;
+  private readonly destroyRef = inject(DestroyRef);
+
+  private isRefreshingWorkspaces = false;
+
   workspaces: Workspace[] = [];
   private memberships: WorkspaceMember[] = [];
+
   userName = 'User';
   selectedWorkspaceId = '';
   selectedWorkspace: Workspace | null = null;
-  selectedRole: 'admin' | 'editor' | 'viewer' | null = null;
+  selectedRole: 'editor' | 'viewer' | null = null;
+
   isLoading = false;
   errorMessage = '';
   showProfileMenu = false;
@@ -55,39 +58,27 @@ export class OutreachLayout implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.userNameSubscription = this.authService.userName$.subscribe((name) => {
+    this.authService.userName$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((name) => {
       this.userName = name;
       this.cdr.detectChanges();
     });
-    this.loadWorkspaces();
-  }
 
-  ngOnDestroy(): void {
-    this.userNameSubscription?.unsubscribe();
+    this.loadWorkspaces();
+    interval(5000)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.refreshWorkspacesSilently();
+      });
   }
 
   loadWorkspaces(): void {
     this.isLoading = true;
     this.errorMessage = '';
+
     this.apiService.get<WorkspaceMember[]>('api/workspace-members/my-workspaces').subscribe({
       next: (response: WorkspaceMember[]) => {
-        this.memberships = response.filter(
-          (item: WorkspaceMember) => item.workspaceId && item.workspaceId._id,
-        );
-        this.workspaces = this.memberships.map((item: WorkspaceMember) => item.workspaceId);
-        const savedWorkspaceId = this.workspaceContextService.getWorkspaceId();
-        const savedMembership = this.memberships.find(
-          (item) => item.workspaceId._id === savedWorkspaceId,
-        );
-        const workspaceToSelect = savedMembership ?? this.memberships[0];
-        if (workspaceToSelect) {
-          this.selectWorkspace(workspaceToSelect.workspaceId._id);
-        } else {
-          this.selectedWorkspace = null;
-          this.selectedWorkspaceId = '';
-          this.selectedRole = null;
-          this.workspaceContextService.clearWorkspace();
-        }
+        this.applyWorkspaceMemberships(response);
+
         this.isLoading = false;
         this.cdr.detectChanges();
       },
@@ -100,18 +91,65 @@ export class OutreachLayout implements OnInit, OnDestroy {
     });
   }
 
+  private refreshWorkspacesSilently(): void {
+    if (this.isRefreshingWorkspaces || this.isLoading) {
+      return;
+    }
+
+    this.isRefreshingWorkspaces = true;
+
+    this.apiService.get<WorkspaceMember[]>('api/workspace-members/my-workspaces').subscribe({
+      next: (response: WorkspaceMember[]) => {
+        this.applyWorkspaceMemberships(response);
+
+        this.isRefreshingWorkspaces = false;
+        this.cdr.detectChanges();
+      },
+
+      error: () => {
+        this.isRefreshingWorkspaces = false;
+      },
+    });
+  }
+
+  private applyWorkspaceMemberships(response: WorkspaceMember[]): void {
+    this.memberships = response.filter((item) => item.workspaceId && item.workspaceId._id);
+
+    this.workspaces = this.memberships.map((item) => item.workspaceId);
+
+    const savedWorkspaceId =
+      this.selectedWorkspaceId || this.workspaceContextService.getWorkspaceId();
+
+    const selectedMembership = this.memberships.find(
+      (item) => item.workspaceId._id === savedWorkspaceId,
+    );
+
+    const workspaceToSelect = selectedMembership ?? this.memberships[0];
+
+    if (workspaceToSelect) {
+      this.selectWorkspace(workspaceToSelect.workspaceId._id);
+    } else {
+      this.selectedWorkspace = null;
+      this.selectedWorkspaceId = '';
+      this.selectedRole = null;
+
+      this.workspaceContextService.clearWorkspace();
+    }
+  }
+
   selectWorkspace(workspaceId: string): void {
     const membership = this.findMembership(workspaceId);
+
     if (!membership) {
       return;
     }
+
     this.selectedWorkspaceId = membership.workspaceId._id;
     this.selectedWorkspace = membership.workspaceId;
     this.selectedRole = membership.role;
-    this.workspaceContextService.setWorkspace(
-      membership.workspaceId._id,
-      membership.role as 'editor' | 'viewer',
-    );
+
+    this.workspaceContextService.setWorkspace(membership.workspaceId._id, membership.role);
+
     this.cdr.detectChanges();
   }
 
@@ -120,13 +158,14 @@ export class OutreachLayout implements OnInit, OnDestroy {
   }
 
   get isAdmin(): boolean {
-    return this.selectedRole === 'admin';
+    return false;
   }
 
   goToAdminPortal(): void {
     if (!this.isAdmin) {
       return;
     }
+
     this.router.navigate(['/admin/workspaces']);
   }
 
@@ -150,9 +189,15 @@ export class OutreachLayout implements OnInit, OnDestroy {
     this.router.navigate(['/login']);
   }
 
+  @HostListener('window:focus')
+  onWindowFocus(): void {
+    this.refreshWorkspacesSilently();
+  }
+
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     const target = event.target;
+
     if (target instanceof Element && !target.closest('.profile-menu-container')) {
       this.showProfileMenu = false;
     }

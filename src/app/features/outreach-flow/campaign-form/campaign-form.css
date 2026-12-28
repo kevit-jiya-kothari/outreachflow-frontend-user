@@ -252,6 +252,17 @@
   font-weight: 600;
 }
 
+.field-error {
+  display: block;
+  margin-top: 6px;
+  color: #dc2626;
+  font-size: 12px;
+}
+
+.invalid-field {
+  border-color: #dc2626 !important;
+}
+
 @media (max-width: 768px) {
   .campaign-form-page {
     padding: 17px;
