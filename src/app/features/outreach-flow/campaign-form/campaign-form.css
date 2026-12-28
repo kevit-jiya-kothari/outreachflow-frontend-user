@@ -219,12 +219,12 @@
 
 .submit-button {
   color: #ffffff;
-  background: #2563eb;
-  border: 1px solid #2563eb;
+  background: #5BA6DF;
+  border: 1px solid #5BA6DF;
 }
 
 .submit-button:hover {
-  background: #1d4ed8;
+  background: #3989CA;
 }
 
 .cancel-button:disabled,

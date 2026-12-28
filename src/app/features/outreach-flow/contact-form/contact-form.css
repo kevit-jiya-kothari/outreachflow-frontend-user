@@ -330,16 +330,16 @@
 
 .submit-button {
   color: #ffffff;
-  background: #2563eb;
-  border: 1px solid #2563eb;
-  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.15);
+  background: #5BA6DF;
+  border: 1px solid #5BA6DF;
+  box-shadow: 0 3px 8px rgba(91, 166, 223, 0.15);
 }
 
 .submit-button:hover {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
+  background: #3989CA;
+  border-color: #3989CA;
   transform: translateY(-1px);
-  box-shadow: 0 5px 12px rgba(37, 99, 235, 0.22);
+  box-shadow: 0 5px 12px rgba(57, 137, 202, 0.22);
 }
 
 .submit-button:disabled {

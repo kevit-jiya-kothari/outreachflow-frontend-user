@@ -60,7 +60,7 @@
   padding: 11px 18px;
   border: 0;
   border-radius: 7px;
-  background: #2563eb;
+  background: #5BA6DF;
   color: #ffffff;
   font-family: inherit;
   font-size: 13px;
@@ -70,7 +70,7 @@
 }
 
 .add-template-button:hover {
-  background: #1d4ed8;
+  background: #3989CA;
 }
 
 .role-info {
@@ -311,12 +311,12 @@
 }
 
 .edit-button {
-  color: #1d4ed8;
-  background: #dbeafe;
+  color: #3989CA;
+  background: #EAF4FC;
 }
 
 .edit-button:hover {
-  background: #bfdbfe;
+  background: #D8EAF8;
 }
 
 .delete-button {

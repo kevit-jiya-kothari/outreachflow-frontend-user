@@ -60,7 +60,7 @@
   padding: 11px 18px;
   border: none;
   border-radius: 7px;
-  background: #2563eb;
+  background: #5BA6DF;
   color: #fff;
   font-family: inherit;
   font-size: 13px;
@@ -70,7 +70,7 @@
 }
 
 .add-contact-button:hover {
-  background: #1d4ed8;
+  background: #3989CA;
 }
 
 .add-contact-button span {
@@ -323,12 +323,12 @@
 }
 
 .edit-button {
-  color: #1d4ed8;
-  background: #dbeafe;
+  color: #3989CA;
+  background: #EAF4FC;
 }
 
 .edit-button:hover {
-  background: #bfdbfe;
+  background: #D8EAF8;
 }
 
 .delete-button {
@@ -385,7 +385,7 @@
   padding: 9px 15px;
   border: none;
   border-radius: 6px;
-  background: #2563eb;
+  background: #5BA6DF;
   color: white;
   font-family: inherit;
   font-size: 12px;
@@ -394,7 +394,7 @@
 }
 
 .empty-add-button:hover {
-  background: #1d4ed8;
+  background: #3989CA;
 }
 
 .modal-overlay {
