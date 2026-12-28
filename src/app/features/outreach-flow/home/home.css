@@ -98,7 +98,7 @@
   padding: 0 17px;
   border: none;
   border-radius: 7px;
-  background: #2563eb;
+  background: #5BA6DF;
   color: #ffffff;
   font-family: inherit;
   font-size: 12px;
@@ -109,7 +109,7 @@
 }
 
 .filter-button:hover {
-  background: #1d4ed8;
+  background: #3989CA;
 }
 
 .stats-grid {

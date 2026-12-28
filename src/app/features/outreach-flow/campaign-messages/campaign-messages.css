@@ -198,21 +198,21 @@
 }
 
 .generate-button {
-  color: #1d4ed8;
-  background: #dbeafe;
+  color: #3989CA;
+  background: #EAF4FC;
 }
 
 .generate-button:hover {
-  background: #bfdbfe;
+  background: #D8EAF8;
 }
 
 .send-button {
   color: #ffffff;
-  background: #2563eb;
+  background: #5BA6DF;
 }
 
 .send-button:hover {
-  background: #1d4ed8;
+  background: #3989CA;
 }
 
 .generate-button:disabled,
@@ -433,11 +433,11 @@
 
 .confirm-send-button {
   color: #ffffff;
-  background: #2563eb;
+  background: #5BA6DF;
 }
 
 .confirm-send-button:hover {
-  background: #1d4ed8;
+  background: #3989CA;
 }
 
 /* Responsive */
