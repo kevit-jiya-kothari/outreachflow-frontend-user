@@ -1,0 +1,182 @@
+<div class="messages-page">
+  <div class="page-header">
+    <div class="header-title">
+      <h1>Campaign Messages</h1>
+      <p>Generate, send and track messages sent to your campaign recipients.</p>
+    </div>
+    <button type="button" class="back-button" (click)="goBack()">Back to Campaigns</button>
+  </div>
+
+  @if (campaign) {
+    <div class="campaign-info">
+      <div>
+        <span class="info-label">Campaign Name</span>
+        <h2>{{ campaign.name }}</h2>
+      </div>
+
+      <div>
+        <span class="info-label">Campaign Status</span>
+        <span class="status-badge" [ngClass]="getStatusClass(campaign.status)">
+          {{ campaign.status | titlecase }}
+        </span>
+      </div>
+    </div>
+  }
+
+  @if (successMessage) {
+    <div class="success-message">{{ successMessage }}</div>
+  }
+
+  @if (errorMessage) {
+    <div class="error-message">{{ errorMessage }}</div>
+  }
+
+  @if (selectedRole === 'viewer') {
+    <div class="viewer-message">You have read-only access to campaign messages.</div>
+  }
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-label">Total Messages</span>
+      <strong>{{ messages.length }}</strong>
+    </div>
+
+    <div class="stat-card pending-card">
+      <span class="stat-label">Pending</span>
+      <strong>{{ pendingCount }}</strong>
+    </div>
+
+    <div class="stat-card sent-card">
+      <span class="stat-label">Sent</span>
+      <strong>{{ sentCount }}</strong>
+    </div>
+
+    <div class="stat-card failed-card">
+      <span class="stat-label">Failed</span>
+      <strong>{{ failedCount }}</strong>
+    </div>
+  </div>
+
+  <div class="messages-card">
+    <div class="messages-toolbar">
+      <div>
+        <h2>Recipient Messages</h2>
+        <p>Messages generated for your selected campaign contacts.</p>
+      </div>
+
+      @if (canManageMessages) {
+        <div class="toolbar-actions">
+          <button
+            type="button"
+            class="generate-button"
+            (click)="generateMessages()"
+            [disabled]="isGenerating || isSending"
+          >
+            {{ isGenerating ? 'Generating...' : 'Generate Messages' }}
+          </button>
+          <button
+            type="button"
+            class="send-button"
+            (click)="openSendModal()"
+            [disabled]="
+              !pendingCount ||
+              isSending ||
+              campaign?.status === 'running' ||
+              campaign?.status === 'completed'
+            "
+          >
+            {{ isSending ? 'Sending...' : 'Send Campaign' }}
+          </button>
+        </div>
+      }
+    </div>
+
+    @if (isLoading) {
+      <div class="loading-state">Loading messages...</div>
+    } @else if (messages.length === 0) {
+      <div class="empty-state">
+        <h3>No messages generated yet</h3>
+        <p>Generate messages to see the recipients of this campaign.</p>
+
+        @if (canManageMessages) {
+          <button
+            type="button"
+            class="generate-button"
+            (click)="generateMessages()"
+            [disabled]="isGenerating"
+          >
+            {{ isGenerating ? 'Generating...' : 'Generate Messages' }}
+          </button>
+        }
+      </div>
+    } @else {
+      <div class="table-responsive">
+        <table class="messages-table">
+          <thead>
+            <tr>
+              <th>Recipient Name</th>
+              <th>Email Address</th>
+              <th>Message</th>
+              <th>Status</th>
+              <th>Sent At</th>
+              <th>Error</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (message of messages; track trackByMessageId($index, message)) {
+              <tr>
+                <td class="recipient-name">{{ message.recipientName }}</td>
+                <td>{{ message.recipientEmail }}</td>
+                <td class="message-content">{{ message.content }}</td>
+                <td>
+                  <span class="status-badge" [ngClass]="getStatusClass(message.status)">
+                    {{ message.status | titlecase }}
+                  </span>
+                </td>
+                <td>{{ message.sentAt ? (message.sentAt | date: 'medium') : '-' }}</td>
+                <td class="error-text">{{ message.errorMessage || '-' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+  @if (showSendModal) {
+    <div class="modal-overlay" (click)="closeSendModal()">
+      <div class="confirmation-modal" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>Send Campaign Emails</h2>
+
+          <button
+            type="button"
+            class="modal-close-button"
+            (click)="closeSendModal()"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="modal-content">
+          <p>
+            Are you sure you want to send this campaign to
+            <strong>{{ pendingCount }} recipients</strong>?
+          </p>
+          <p class="warning-text">
+            Emails will be sent to the contact email addresses generated for this campaign. This
+            action cannot be undone.
+          </p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="cancel-button" (click)="closeSendModal()">Cancel</button>
+          <button type="button" class="confirm-send-button" (click)="sendCampaign()">
+            Confirm & Send
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

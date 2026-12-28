@@ -1,0 +1,207 @@
+<div class="dashboard-container">
+  <div class="dashboard-heading">
+    <div>
+      <h1>Dashboard Overview</h1>
+      <p>Track your campaigns, messages and audience performance.</p>
+    </div>
+
+    <div class="date-filter">
+      <div class="date-field">
+        <label for="startDate">From</label>
+        <input
+          id="startDate"
+          type="date"
+          [(ngModel)]="startDate"
+          [max]="endDate"
+          (change)="onStartDateChange()"
+        />
+      </div>
+
+      <div class="date-field">
+        <label for="endDate">To</label>
+        <input
+          id="endDate"
+          type="date"
+          [(ngModel)]="endDate"
+          [min]="startDate"
+          (change)="onEndDateChange()"
+        />
+      </div>
+      <button class="filter-button" (click)="applyDateFilter()">Apply Filter</button>
+    </div>
+  </div>
+
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="loader"></div>
+    <p>Loading dashboard...</p>
+  </div>
+
+  <div class="error-state" *ngIf="errorMessage">
+    {{ errorMessage }}
+    <button (click)="applyDateFilter()">Retry</button>
+  </div>
+
+  <ng-container *ngIf="dashboard && !isLoading">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon campaigns-icon">✉</div>
+          <span class="stat-label">Total Campaigns</span>
+        </div>
+        <h2>{{ dashboard.counts.totalCampaigns }}</h2>
+        <p>Campaigns created</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon completed-icon">✓</div>
+          <span class="stat-label">Completed Campaigns</span>
+        </div>
+        <h2>{{ dashboard.counts.completedCampaigns }}</h2>
+        <p>Successfully completed</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon messages-icon">↗</div>
+          <span class="stat-label">Messages Sent</span>
+        </div>
+        <h2>{{ dashboard.counts.messagesSent }}</h2>
+        <p>Successfully delivered</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon contacts-icon">♧</div>
+          <span class="stat-label">Total Contacts</span>
+        </div>
+        <h2>{{ dashboard.counts.totalContacts }}</h2>
+        <p>Contacts in workspace</p>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="dashboard-card chart-card">
+        <div class="card-heading">
+          <div>
+            <h3>Campaign Performance</h3>
+            <p>Completed campaigns per day</p>
+          </div>
+          <span class="chart-badge">Campaigns</span>
+        </div>
+
+        <div class="chart-content">
+          <canvas baseChart [type]="'line'" [data]="campaignChartData" [options]="chartOptions">
+          </canvas>
+        </div>
+      </div>
+
+      <div class="dashboard-card chart-card">
+        <div class="card-heading">
+          <div>
+            <h3>Messages Sent</h3>
+            <p>Daily messages by template type</p>
+          </div>
+          <span class="chart-badge">Messages</span>
+        </div>
+
+        <div class="chart-content">
+          <canvas baseChart [type]="'bar'" [data]="messageChartData" [options]="barChartOptions">
+          </canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-card chart-card contacts-chart-card">
+      <div class="card-heading">
+        <div>
+          <h3>Audience Reach</h3>
+          <p>Unique contacts reached per day</p>
+        </div>
+        <span class="chart-badge">Contacts</span>
+      </div>
+
+      <div class="chart-content">
+        <canvas baseChart [type]="'line'" [data]="contactsChartData" [options]="chartOptions">
+        </canvas>
+      </div>
+    </div>
+
+    <div class="tables-grid">
+      <div class="dashboard-card table-card">
+        <div class="card-heading">
+          <div>
+            <h3>Recent Campaigns</h3>
+            <p>Your latest five campaigns</p>
+          </div>
+          <span class="table-count">{{ dashboard.recentCampaigns.length }} Campaigns</span>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Campaign Name</th>
+                <th>Target Tags</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let campaign of dashboard.recentCampaigns">
+                <td class="campaign-name">{{ campaign.name }}</td>
+                <td>
+                  <div class="tag-list">
+                    <span class="tag" *ngFor="let tag of campaign.targetTags">{{ tag }}</span>
+                    <span *ngIf="!campaign.targetTags.length">—</span>
+                  </div>
+                </td>
+                <td>
+                  <span class="status-badge" [ngClass]="campaign.status">
+                    {{ campaign.status }}
+                  </span>
+                </td>
+              </tr>
+
+              <tr *ngIf="!dashboard.recentCampaigns.length">
+                <td colspan="3" class="empty-state">No campaigns found.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="dashboard-card table-card">
+        <div class="card-heading">
+          <div>
+            <h3>Top Contact Tags</h3>
+            <p>Most popular audience categories</p>
+          </div>
+          <span class="table-count">Top 5</span>
+        </div>
+
+        <div class="top-tags-list">
+          <div class="top-tag-item" *ngFor="let tag of dashboard.topTags; let i = index">
+            <div class="tag-rank">{{ i + 1 }}</div>
+            <div class="tag-information">
+              <div class="tag-information-heading">
+                <span>{{ tag.tag }}</span>
+                <strong>{{ tag.count }}</strong>
+              </div>
+
+              <div class="tag-progress">
+                <div
+                  class="tag-progress-fill"
+                  [style.width.%]="
+                    dashboard.topTags[0].count ? (tag.count / dashboard.topTags[0].count) * 100 : 0
+                  "
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="empty-state" *ngIf="!dashboard.topTags.length">No contact tags found.</div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

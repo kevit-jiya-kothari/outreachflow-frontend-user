@@ -1,0 +1,103 @@
+<div class="campaign-form-page">
+  <div class="page-header">
+    <button
+      type="button"
+      class="back-button"
+      (click)="cancel()"
+      aria-label="Back to campaigns"
+      title="Back to campaigns"
+    >
+      &#8592;
+    </button>
+
+    <div class="header-content">
+      <h1>{{ isEditMode ? 'Edit Campaign' : 'Create Campaign' }}</h1>
+      <p>
+        {{
+          isEditMode ? 'Update your campaign details.' : 'Create and configure your email campaign.'
+        }}
+      </p>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div *ngIf="isLoading" class="loading-state">Loading campaign details...</div>
+
+    <form *ngIf="!isLoading" #campaignForm="ngForm" (ngSubmit)="saveCampaign()" novalidate>
+      <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+      <div class="form-group">
+        <label for="campaignName">Campaign Name <span>*</span></label>
+        <input
+          id="campaignName"
+          type="text"
+          name="campaignName"
+          [(ngModel)]="campaign.name"
+          placeholder="Enter campaign name"
+          maxlength="100"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="template">Select Template <span>*</span></label>
+        <select id="template" name="template" [(ngModel)]="campaign.templateId" required>
+          <option value="" disabled>Select a template</option>
+          <option *ngFor="let template of templates" [value]="template._id">
+            {{ template.name }}
+          </option>
+        </select>
+        <small *ngIf="templates.length === 0" class="field-hint">
+          No templates are available in this workspace.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Target Tags <span>*</span></label>
+        <p class="field-description">
+          Select the contact groups that should receive this campaign.
+        </p>
+
+        <div class="tag-options">
+          <label
+            class="tag-option"
+            *ngFor="let tag of availableTags"
+            [class.selected]="isTagSelected(tag)"
+          >
+            <input
+              type="checkbox"
+              [checked]="isTagSelected(tag)"
+              (change)="toggleTag(tag, $event)"
+            />
+            <span>{{ tag | titlecase }}</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="scheduledAt">Scheduled Date & Time <span>*</span></label>
+        <input
+          id="scheduledAt"
+          type="datetime-local"
+          name="scheduledAt"
+          [(ngModel)]="campaign.scheduledAt"
+          #scheduledAtInput="ngModel"
+          required
+          [class.invalid-field]="scheduledAtInput.invalid && scheduledAtInput.touched"
+        />
+        <small *ngIf="scheduledAtInput.invalid && scheduledAtInput.touched" class="field-error">
+          Please select a scheduled date and time.
+        </small>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="cancel-button" (click)="cancel()" [disabled]="isSaving">
+          Cancel
+        </button>
+        <button type="submit" class="submit-button" [disabled]="isSaving">
+          {{ isSaving ? 'Saving...' : isEditMode ? 'Update Campaign' : 'Create Campaign' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,250 @@
+<div class="templates-page">
+  <div class="page-header">
+    <div>
+      <h1>Message Templates</h1>
+      <p class="page-description">
+        Create and manage reusable message templates for your workspace.
+      </p>
+    </div>
+
+    @if (canManageTemplates && selectedWorkspaceId) {
+      <button type="button" class="add-template-button" (click)="openCreateForm()">
+        <span>+</span> Create Template
+      </button>
+    }
+  </div>
+
+  @if (successMessage) {
+    <p class="success-message">
+      <span class="message-icon">✓</span>
+      {{ successMessage }}
+    </p>
+  }
+
+  @if (errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+  }
+
+  @if (isViewer) {
+    <p class="viewer-message">
+      You have read-only access. You can view templates but cannot create, edit, or delete them.
+    </p>
+  }
+
+  <section class="templates-card">
+    <div class="templates-toolbar">
+      <div>
+        <h2>All Templates</h2>
+        <p>{{ filteredTemplates.length }} templates displayed</p>
+      </div>
+
+      <div class="template-filter">
+        <label for="templateFilter">Filter by type</label>
+        <select id="templateFilter" name="templateFilter" [(ngModel)]="selectedTemplateFilter">
+          <option value="all">All Templates</option>
+          <option value="text">Text Templates</option>
+          <option value="image">Text & Image</option>
+        </select>
+      </div>
+    </div>
+
+    @if (isLoading) {
+      <div class="loading-state">Loading templates...</div>
+    }
+
+    @else if (filteredTemplates.length > 0) {
+      <div class="table-container">
+        <table class="templates-table">
+          <thead>
+            <tr>
+              <th class="serial-column">Sr. No.</th>
+              <th>Template Name</th>
+              <th>Template Type</th>
+              <th class="actions-column">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (template of filteredTemplates; track template._id; let i = $index) {
+              <tr
+                class="clickable-row"
+                tabindex="0"
+                role="button"
+                (click)="viewTemplate(template._id)"
+                (keydown.enter)="viewTemplate(template._id)"
+                (keydown.space)="$event.preventDefault(); viewTemplate(template._id)"
+                [attr.aria-label]="'View template ' + template.name"
+              >
+                <td class="serial-number">{{ i + 1 }}</td>
+                <td class="template-name">{{ template.name }}</td>
+                <td>
+                  <span
+                    class="template-type"
+                    [class.text-type]="template.type === 'text'"
+                    [class.image-type]="template.type === 'image'"
+                  >
+                    {{ template.type === 'text' ? 'Text' : 'Text & Image' }}
+                  </span>
+                </td>
+                <td class="actions-column">
+                  <div class="actions-cell" (click)="$event.stopPropagation()">
+                    @if (canManageTemplates) {
+                      <button type="button" class="edit-button" (click)="editTemplate(template)">
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        class="delete-button"
+                        (click)="confirmDeleteTemplate(template)"
+                      >
+                        Delete
+                      </button>
+                    } @else {
+                      <span class="view-hint">Click row to view</span>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">Showing {{ filteredTemplates.length }} templates</div>
+    }
+
+    @else if (templates.length > 0) {
+      <div class="empty-state">
+        <h3>No templates found</h3>
+        <p>There are no templates matching the selected filter.</p>
+      </div>
+    }
+
+    @else {
+      <div class="empty-state">
+        <h3>No templates yet</h3>
+        <p>
+          @if (canManageTemplates) {
+            Create your first message template to get started.
+          } @else {
+            There are no templates in this workspace yet.
+          }
+        </p>
+
+        @if (canManageTemplates && selectedWorkspaceId) {
+          <button
+            type="button"
+            class="add-template-button empty-add-button"
+            (click)="openCreateForm()"
+          >
+            + Create Template
+          </button>
+        }
+      </div>
+    }
+  </section>
+
+  @if (showViewModal) {
+    <div class="modal-overlay" (click)="closeViewModal()">
+      <div
+        class="template-details-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="templateDetailsTitle"
+        (click)="$event.stopPropagation()"
+        (keydown.escape)="closeViewModal()"
+      >
+        @if (!selectedTemplate) {
+          <div class="loading-state">Loading template details...</div>
+        } @else {
+          <div class="modal-header">
+            <div>
+              <h2 id="templateDetailsTitle">Template Details</h2>
+              <p>View your message template information.</p>
+            </div>
+            <button
+              type="button"
+              class="modal-close-button"
+              (click)="closeViewModal()"
+              aria-label="Close modal"
+            >
+              &times;
+            </button>
+          </div>
+
+          <div class="details-content">
+            <div class="detail-item">
+              <span class="detail-label">Template Name</span>
+              <span class="detail-value">{{ selectedTemplate.name }}</span>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label">Template Type</span>
+              <span class="detail-value">
+                {{ selectedTemplate.type === 'text' ? 'Text' : 'Text & Image' }}
+              </span>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label">Message Content</span>
+              <span class="detail-value message-content">{{ selectedTemplate.content }}</span>
+            </div>
+
+            @if (selectedTemplate.type === 'image' && selectedTemplate.imageUrl) {
+              <div class="detail-item">
+                <span class="detail-label">Attached Image</span>
+                <img
+                  class="template-detail-image"
+                  [src]="selectedTemplate.imageUrl"
+                  [alt]="selectedTemplate.name"
+                />
+              </div>
+            }
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="cancel-button" (click)="closeViewModal()">Close</button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  @if (showDeleteModal && selectedTemplateForDelete) {
+    <div class="modal-overlay" (click)="closeDeleteModal()">
+      <div
+        class="delete-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="deleteTemplateTitle"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="delete-icon">!</div>
+        <h2 id="deleteTemplateTitle">Delete Template?</h2>
+        <p>
+          Are you sure you want to delete
+          <strong>{{ selectedTemplateForDelete.name }}</strong>?
+        </p>
+        <p class="delete-warning">This action cannot be undone.</p>
+
+        <div class="delete-modal-actions">
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="closeDeleteModal()"
+            [disabled]="isDeleting"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            class="confirm-delete-button"
+            (click)="deleteTemplate()"
+            [disabled]="isDeleting"
+          >
+            {{ isDeleting ? 'Deleting...' : 'Delete' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
