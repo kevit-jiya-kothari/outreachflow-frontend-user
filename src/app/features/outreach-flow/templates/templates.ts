@@ -31,8 +31,11 @@ export class Templates implements OnInit, OnDestroy {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly workspaceContextService = inject(WorkspaceContextService);
   private readonly router = inject(Router);
+
   private workspaceSubscription?: Subscription;
   private successMessageTimeout?: ReturnType<typeof setTimeout>;
+  private errorMessageTimeout?: ReturnType<typeof setTimeout>;
+
   templates: Template[] = [];
   selectedTemplateFilter: 'all' | 'text' | 'image' = 'all';
   selectedWorkspaceId = '';
@@ -49,6 +52,7 @@ export class Templates implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.subscribeToWorkspaceChanges();
     const message = history.state?.successMessage;
+
     if (message) {
       this.showSuccessMessage(message);
       history.replaceState({ ...history.state, successMessage: null }, '');
@@ -58,6 +62,7 @@ export class Templates implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.workspaceSubscription?.unsubscribe();
     this.clearSuccessMessageTimeout();
+    this.clearErrorMessageTimeout();
   }
 
   private clearSuccessMessageTimeout(): void {
@@ -67,10 +72,18 @@ export class Templates implements OnInit, OnDestroy {
     }
   }
 
+  private clearErrorMessageTimeout(): void {
+    if (this.errorMessageTimeout) {
+      clearTimeout(this.errorMessageTimeout);
+      this.errorMessageTimeout = undefined;
+    }
+  }
+
   private showSuccessMessage(message: string): void {
     this.clearSuccessMessageTimeout();
     this.successMessage = message;
     this.cdr.markForCheck();
+
     this.successMessageTimeout = setTimeout(() => {
       this.successMessage = '';
       this.successMessageTimeout = undefined;
@@ -78,15 +91,29 @@ export class Templates implements OnInit, OnDestroy {
     }, 3000);
   }
 
+  private showErrorMessage(message: string): void {
+    this.clearErrorMessageTimeout();
+    this.errorMessage = message;
+    this.cdr.markForCheck();
+
+    this.errorMessageTimeout = setTimeout(() => {
+      this.errorMessage = '';
+      this.errorMessageTimeout = undefined;
+      this.cdr.markForCheck();
+    }, 3000);
+  }
+
   subscribeToWorkspaceChanges(): void {
     this.workspaceSubscription = this.workspaceContextService.workspace$.subscribe((workspace) => {
       this.clearSuccessMessageTimeout();
+      this.clearErrorMessageTimeout();
       this.successMessage = '';
       this.errorMessage = '';
       this.showViewModal = false;
       this.showDeleteModal = false;
       this.selectedTemplate = null;
       this.selectedTemplateForDelete = null;
+
       if (workspace) {
         this.selectedWorkspaceId = workspace.workspaceId;
         this.selectedRole = workspace.role;
@@ -104,7 +131,9 @@ export class Templates implements OnInit, OnDestroy {
   loadTemplates(workspaceId: string): void {
     this.isLoading = true;
     this.errorMessage = '';
+    this.clearErrorMessageTimeout();
     this.templates = [];
+
     this.apiService.get<Template[]>(`api/templates?workspaceId=${workspaceId}`).subscribe({
       next: (response: Template[]) => {
         if (this.selectedWorkspaceId !== workspaceId) return;
@@ -114,7 +143,7 @@ export class Templates implements OnInit, OnDestroy {
       },
       error: () => {
         if (this.selectedWorkspaceId !== workspaceId) return;
-        this.errorMessage = 'Failed to load templates.';
+        this.showErrorMessage('Failed to load templates.');
         this.isLoading = false;
         this.cdr.markForCheck();
       },
@@ -139,6 +168,7 @@ export class Templates implements OnInit, OnDestroy {
   openCreateForm(): void {
     if (!this.canManageTemplates || !this.selectedWorkspaceId) return;
     this.errorMessage = '';
+    this.clearErrorMessageTimeout();
     this.clearSuccessMessageTimeout();
     this.successMessage = '';
     this.router.navigate(['/outreach-flow/templates/add']);
@@ -148,9 +178,11 @@ export class Templates implements OnInit, OnDestroy {
     if (!this.selectedWorkspaceId) return;
     const workspaceId = this.selectedWorkspaceId;
     this.errorMessage = '';
+    this.clearErrorMessageTimeout();
     this.selectedTemplate = null;
     this.showViewModal = true;
     this.cdr.detectChanges();
+
     this.apiService
       .get<Template>(`api/templates/${templateId}?workspaceId=${workspaceId}`)
       .subscribe({
@@ -163,7 +195,7 @@ export class Templates implements OnInit, OnDestroy {
           console.error('Template details error:', error);
           this.showViewModal = false;
           this.selectedTemplate = null;
-          this.errorMessage = 'Failed to load template details.';
+          this.showErrorMessage('Failed to load template details.');
           this.cdr.detectChanges();
         },
       });
@@ -179,6 +211,7 @@ export class Templates implements OnInit, OnDestroy {
     this.showViewModal = false;
     this.selectedTemplate = null;
     this.errorMessage = '';
+    this.clearErrorMessageTimeout();
     this.clearSuccessMessageTimeout();
     this.successMessage = '';
     this.router.navigate(['/outreach-flow/templates/edit', template._id]);
@@ -187,6 +220,7 @@ export class Templates implements OnInit, OnDestroy {
   confirmDeleteTemplate(template: Template): void {
     if (!this.canManageTemplates || this.isDeleting) return;
     this.clearSuccessMessageTimeout();
+    this.clearErrorMessageTimeout();
     this.successMessage = '';
     this.errorMessage = '';
     this.selectedTemplateForDelete = template;
@@ -208,12 +242,15 @@ export class Templates implements OnInit, OnDestroy {
     ) {
       return;
     }
+
     const workspaceId = this.selectedWorkspaceId;
     const templateId = this.selectedTemplateForDelete._id;
     this.isDeleting = true;
     this.errorMessage = '';
+    this.clearErrorMessageTimeout();
     this.clearSuccessMessageTimeout();
     this.successMessage = '';
+
     this.apiService
       .delete<Template>(`api/templates/${templateId}?workspaceId=${workspaceId}`)
       .subscribe({
@@ -227,7 +264,7 @@ export class Templates implements OnInit, OnDestroy {
           this.cdr.markForCheck();
         },
         error: () => {
-          this.errorMessage = 'Failed to delete template.';
+          this.showErrorMessage('Failed to delete template.');
           this.isDeleting = false;
           this.showDeleteModal = false;
           this.selectedTemplateForDelete = null;

@@ -36,6 +36,7 @@ export class CampaignForm implements OnInit, OnDestroy {
   private readonly cdr = inject(ChangeDetectorRef);
 
   private workspaceSubscription?: Subscription;
+  private errorTimeout?: ReturnType<typeof setTimeout>;
 
   campaignId: string | null = null;
   workspaceId: string | null = null;
@@ -64,7 +65,7 @@ export class CampaignForm implements OnInit, OnDestroy {
       if (!workspace) {
         this.workspaceId = null;
         this.templates = [];
-        this.errorMessage = 'Please select a workspace first.';
+        this.showError('Please select a workspace first.');
         return;
       }
 
@@ -86,6 +87,24 @@ export class CampaignForm implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.workspaceSubscription?.unsubscribe();
+
+    if (this.errorTimeout) {
+      clearTimeout(this.errorTimeout);
+    }
+  }
+
+  showError(message: string): void {
+    this.errorMessage = message;
+
+    if (this.errorTimeout) {
+      clearTimeout(this.errorTimeout);
+    }
+
+    this.errorTimeout = setTimeout(() => {
+      this.errorMessage = '';
+      this.errorTimeout = undefined;
+      this.cdr.detectChanges();
+    }, 3000);
   }
 
   loadTemplates(): void {
@@ -98,7 +117,7 @@ export class CampaignForm implements OnInit, OnDestroy {
         this.templates = response;
       },
       error: () => {
-        this.errorMessage = 'Unable to load templates.';
+        this.showError('Unable to load templates.');
       },
     });
   }
@@ -123,8 +142,8 @@ export class CampaignForm implements OnInit, OnDestroy {
           const campaign = Array.isArray(response) ? response[0] : response;
 
           if (!campaign) {
-            this.errorMessage = 'Campaign not found.';
             this.isLoading = false;
+            this.showError('Campaign not found.');
             return;
           }
 
@@ -145,8 +164,8 @@ export class CampaignForm implements OnInit, OnDestroy {
         },
         error: (error) => {
           console.error('Campaign API error:', error);
-          this.errorMessage = error?.error?.message || 'Unable to load campaign details.';
           this.isLoading = false;
+          this.showError(error?.error?.message || 'Unable to load campaign details.');
           this.cdr.detectChanges();
         },
       });
@@ -174,7 +193,7 @@ export class CampaignForm implements OnInit, OnDestroy {
 
   saveCampaign(): void {
     if (!this.workspaceId) {
-      this.errorMessage = 'Please select a workspace first.';
+      this.showError('Please select a workspace first.');
       return;
     }
 
@@ -182,29 +201,29 @@ export class CampaignForm implements OnInit, OnDestroy {
     this.successMessage = '';
 
     if (!this.campaign.name.trim()) {
-      this.errorMessage = 'Please enter a campaign name.';
+      this.showError('Please enter a campaign name.');
       return;
     }
 
     if (!this.campaign.templateId) {
-      this.errorMessage = 'Please select a template.';
+      this.showError('Please select a template.');
       return;
     }
 
     if (this.campaign.targetTags.length === 0) {
-      this.errorMessage = 'Please select at least one target tag.';
+      this.showError('Please select at least one target tag.');
       return;
     }
 
     if (!this.campaign.scheduledAt) {
-      this.errorMessage = 'Please select a scheduled date and time.';
+      this.showError('Please select a scheduled date and time.');
       return;
     }
 
     const scheduledDate = new Date(this.campaign.scheduledAt);
 
     if (Number.isNaN(scheduledDate.getTime())) {
-      this.errorMessage = 'Please select a valid scheduled date and time.';
+      this.showError('Please select a valid scheduled date and time.');
       return;
     }
 
@@ -229,7 +248,7 @@ export class CampaignForm implements OnInit, OnDestroy {
           },
           error: (error) => {
             this.isSaving = false;
-            this.errorMessage = error?.error?.message || 'Unable to update campaign.';
+            this.showError(error?.error?.message || 'Unable to update campaign.');
           },
         });
     } else {
@@ -242,7 +261,7 @@ export class CampaignForm implements OnInit, OnDestroy {
         },
         error: (error) => {
           this.isSaving = false;
-          this.errorMessage = error?.error?.message || 'Unable to create campaign.';
+          this.showError(error?.error?.message || 'Unable to create campaign.');
         },
       });
     }

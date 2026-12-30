@@ -39,8 +39,10 @@ export class Contacts implements OnInit, OnDestroy {
   isDeleting = false;
   successMessage = '';
   errorMessage = '';
+
   private subscription = new Subscription();
   private successTimeout: ReturnType<typeof setTimeout> | null = null;
+  private errorTimeout: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
     private apiService: ApiService,
@@ -54,16 +56,20 @@ export class Contacts implements OnInit, OnDestroy {
       this.workspaceContextService.workspace$.subscribe((workspace: WorkspaceContext | null) => {
         this.workspaceId = workspace?.workspaceId || '';
         this.selectedRole = workspace?.role || '';
+
         if (this.workspaceId) {
           this.loadContacts(this.workspaceId);
         } else {
           this.contacts = [];
           this.isLoading = false;
         }
+
         this.cdr.detectChanges();
       }),
     );
+
     const message = history.state?.successMessage;
+
     if (message) {
       this.showSuccess(message);
       history.replaceState({}, document.title);
@@ -72,16 +78,23 @@ export class Contacts implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.subscription.unsubscribe();
+
     if (this.successTimeout) {
       clearTimeout(this.successTimeout);
+    }
+
+    if (this.errorTimeout) {
+      clearTimeout(this.errorTimeout);
     }
   }
 
   get filteredContacts(): Contact[] {
     const search = this.searchPhone.trim().toLowerCase();
+
     if (!search) {
       return this.contacts;
     }
+
     return this.contacts.filter((contact) => (contact.phone || '').toLowerCase().includes(search));
   }
 
@@ -99,8 +112,10 @@ export class Contacts implements OnInit, OnDestroy {
       this.isLoading = false;
       return;
     }
+
     this.isLoading = true;
-    this.errorMessage = '';
+    this.clearMessages();
+
     this.apiService.get<Contact[]>(`api/contacts?workspaceId=${workspaceId}`).subscribe({
       next: (response) => {
         this.contacts = response || [];
@@ -109,8 +124,7 @@ export class Contacts implements OnInit, OnDestroy {
       },
       error: (error) => {
         this.isLoading = false;
-        this.errorMessage = error?.error?.message || 'Unable to load contacts.';
-        this.cdr.detectChanges();
+        this.showError(error?.error?.message || 'Unable to load contacts.');
       },
     });
   }
@@ -119,6 +133,7 @@ export class Contacts implements OnInit, OnDestroy {
     if (!this.canManageContacts) {
       return;
     }
+
     this.router.navigate(['/outreach-flow/contacts/add']);
   }
 
@@ -126,6 +141,7 @@ export class Contacts implements OnInit, OnDestroy {
     if (!this.canManageContacts) {
       return;
     }
+
     this.router.navigate(['/outreach-flow/contacts/edit', contact._id]);
   }
 
@@ -143,6 +159,7 @@ export class Contacts implements OnInit, OnDestroy {
     if (!this.canManageContacts) {
       return;
     }
+
     this.selectedContactForDelete = contact;
     this.showDeleteModal = true;
   }
@@ -151,6 +168,7 @@ export class Contacts implements OnInit, OnDestroy {
     if (this.isDeleting) {
       return;
     }
+
     this.showDeleteModal = false;
     this.selectedContactForDelete = null;
   }
@@ -159,22 +177,25 @@ export class Contacts implements OnInit, OnDestroy {
     if (!this.selectedContactForDelete || !this.workspaceId || this.isDeleting) {
       return;
     }
+
     const contactId = this.selectedContactForDelete._id;
+
     this.isDeleting = true;
-    this.errorMessage = '';
+    this.clearMessages();
+
     this.apiService.delete(`api/contacts/${contactId}?workspaceId=${this.workspaceId}`).subscribe({
       next: () => {
         this.contacts = this.contacts.filter((contact) => contact._id !== contactId);
         this.showDeleteModal = false;
         this.selectedContactForDelete = null;
         this.isDeleting = false;
+
         this.showSuccess('Contact deleted successfully.');
         this.cdr.detectChanges();
       },
       error: (error) => {
         this.isDeleting = false;
-        this.errorMessage = error?.error?.message || 'Unable to delete contact.';
-        this.cdr.detectChanges();
+        this.showError(error?.error?.message || 'Unable to delete contact.');
       },
     });
   }
@@ -182,12 +203,43 @@ export class Contacts implements OnInit, OnDestroy {
   showSuccess(message: string): void {
     this.successMessage = message;
     this.errorMessage = '';
+
     if (this.successTimeout) {
       clearTimeout(this.successTimeout);
     }
+
+    if (this.errorTimeout) {
+      clearTimeout(this.errorTimeout);
+      this.errorTimeout = null;
+    }
+
     this.cdr.detectChanges();
+
     this.successTimeout = setTimeout(() => {
       this.successMessage = '';
+      this.successTimeout = null;
+      this.cdr.detectChanges();
+    }, 3000);
+  }
+
+  showError(message: string): void {
+    this.errorMessage = message;
+    this.successMessage = '';
+
+    if (this.errorTimeout) {
+      clearTimeout(this.errorTimeout);
+    }
+
+    if (this.successTimeout) {
+      clearTimeout(this.successTimeout);
+      this.successTimeout = null;
+    }
+
+    this.cdr.detectChanges();
+
+    this.errorTimeout = setTimeout(() => {
+      this.errorMessage = '';
+      this.errorTimeout = null;
       this.cdr.detectChanges();
     }, 3000);
   }
@@ -195,6 +247,16 @@ export class Contacts implements OnInit, OnDestroy {
   clearMessages(): void {
     this.errorMessage = '';
     this.successMessage = '';
+
+    if (this.errorTimeout) {
+      clearTimeout(this.errorTimeout);
+      this.errorTimeout = null;
+    }
+
+    if (this.successTimeout) {
+      clearTimeout(this.successTimeout);
+      this.successTimeout = null;
+    }
   }
 
   trackContact(index: number, contact: Contact): string {

@@ -144,11 +144,17 @@ export class OutreachLayout implements OnInit {
       return;
     }
 
+    const workspaceChanged =
+      this.selectedWorkspaceId !== membership.workspaceId._id ||
+      this.selectedRole !== membership.role;
+
     this.selectedWorkspaceId = membership.workspaceId._id;
     this.selectedWorkspace = membership.workspaceId;
     this.selectedRole = membership.role;
 
-    this.workspaceContextService.setWorkspace(membership.workspaceId._id, membership.role);
+    if (workspaceChanged) {
+      this.workspaceContextService.setWorkspace(membership.workspaceId._id, membership.role);
+    }
 
     this.cdr.detectChanges();
   }

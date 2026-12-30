@@ -27,7 +27,7 @@
   padding: 21px 25px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-left: 5px solid #2563eb;
+  border-left: 5px solid #347fb9;
   border-radius: 11px;
   box-shadow: 0 3px 12px rgba(30, 41, 59, 0.045);
   box-sizing: border-box;
@@ -98,7 +98,7 @@
   padding: 0 17px;
   border: none;
   border-radius: 7px;
-  background: #5BA6DF;
+  background: #5ba6df;
   color: #ffffff;
   font-family: inherit;
   font-size: 12px;
@@ -109,7 +109,7 @@
 }
 
 .filter-button:hover {
-  background: #3989CA;
+  background: #3989ca;
 }
 
 .stats-grid {
@@ -128,7 +128,9 @@
   border: 1px solid #e9edf5;
   border-radius: 15px;
   box-shadow: 0 3px 14px rgba(15, 23, 42, 0.025);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .stat-card::after {
